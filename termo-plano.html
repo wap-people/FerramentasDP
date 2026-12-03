@@ -157,10 +157,28 @@ textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:t
 .previa h3{align-self:center;margin:6px 0 -10px;font-size:13px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
 .previa canvas{display:block;width:min(210mm,100%);height:auto;background:#fff;box-shadow:0 2px 18px rgba(0,0,0,.18)}
 .vazio{color:var(--muted);margin-top:40px;text-align:center}
+.sem-direito{max-width:520px;margin:40px auto 0;padding:18px 20px;border-radius:10px;border:1px solid #e2b4b4;background:#fdf3f3;color:#7a2323;line-height:1.5}
+.sem-direito b{display:block;font-size:16px;margin-bottom:4px}
+.dica.nao{border-left-color:#c0392b;color:#c0392b}
+button:disabled{opacity:.45;cursor:not-allowed;filter:none}
 </style>
 <div class="app">
   <aside>
     <p class="sub">Preencha os dados do colaborador, confira a prévia e baixe o PDF. Os campos de opção ficam em branco para o colaborador assinalar.</p>
+
+    <label for="tipo">Tipo de rescisão</label>
+    <select id="tipo" autocomplete="off">
+      <option value="">Selecione…</option>
+      <option value="80">80 – Rescisão com justa causa</option>
+      <option value="81">81 – Rescisão sem justa causa (iniciativa da empresa)</option>
+      <option value="83">83 – Pedido de demissão</option>
+      <option value="84">84 – Rescisão por morte</option>
+      <option value="87">87 – Término do contrato de experiência</option>
+      <option value="88">88 – Antecipação do contrato (iniciativa da empresa)</option>
+      <option value="89">89 – Antecipação do contrato (iniciativa do funcionário)</option>
+      <option value="95">95 – Rescisão de comum acordo</option>
+    </select>
+    <div class="hint dica" id="tipoMsg">Só as rescisões 81 e 95 têm direito à continuidade no plano.</div>
 
     <label for="cola">Colar dados <span style="font-weight:400;color:var(--muted)">(opcional)</span></label>
     <textarea id="cola" autocomplete="off" placeholder="Cole nome, CPF e e-mail juntos, do jeito que estiverem. Ex.:&#10;JOÃO DA SILVA  123.456.789-09  joao@gmail.com"></textarea>
@@ -241,6 +259,8 @@ function interpretar(txt){
   if (em){ r.email = em[0].toLowerCase(); t = t.replace(em[0]," "); }
   const cp = t.match(/(?<!\d)\d{3}\.?\d{3}\.?\d{3}-?\d{2}(?!\d)/);
   if (cp){ r.cpf = mascaraCpf(cp[0]); t = t.replace(cp[0]," "); }
+  const mt = t.match(/(?<!\d)(80|81|83|84|87|88|89|95)(?!\d)(\s*-\s*[A-Za-zÀ-ÿ. ]*)?/);
+  if (mt){ r.tipo = mt[1]; t = t.replace(mt[0]," "); }
   const nome = t.replace(/\b(nome|cpf|e-?mail)\s*:?/gi," ").replace(/[^A-Za-zÀ-ÿ' ]+/g," ").replace(/\s+/g," ").trim();
   if (nome.split(" ").length >= 2) r.nome = nome;
   return r;
@@ -250,6 +270,7 @@ $("cola").addEventListener("input", () => {
   if (r.nome){ $("nome").value = r.nome; achou.push("nome"); }
   if (r.cpf){ $("cpf").value = r.cpf; achou.push("CPF"); }
   if (r.email){ $("email").value = r.email; achou.push("e-mail"); }
+  if (r.tipo){ $("tipo").value = r.tipo; achou.push("tipo de rescisão"); }
   $("colaMsg").innerHTML = achou.length ? `<span class="msg-ok">Preenchido: ${achou.join(", ")}.</span> Confira abaixo.` : "Os campos abaixo são preenchidos sozinhos.";
   atualizar();
 });
@@ -257,7 +278,18 @@ $("cpf").addEventListener("input", e => { e.target.value = mascaraCpf(e.target.v
 
 function dados(){
   return { nome: $("nome").value.replace(/\s+/g," ").trim(), cpf: $("cpf").value.trim(), email: $("email").value.trim().toLowerCase(),
-    saude: $("docSaude").checked, odonto: $("docOdonto").checked };
+    saude: $("docSaude").checked, odonto: $("docOdonto").checked, tipo: $("tipo").value };
+}
+/* Direito à continuidade (arts. 30 e 31 da Lei 9.656/98): só 81 e 95 */
+const COM_DIREITO = ["81","95"];
+const temDireito = d => COM_DIREITO.includes(d.tipo);
+function mostrarTipo(d){
+  const ok = temDireito(d), m = $("tipoMsg");
+  m.classList.toggle("nao", !!d.tipo && !ok);
+  m.textContent = !d.tipo ? "Só as rescisões 81 e 95 têm direito à continuidade no plano."
+    : ok ? "Tem direito à continuidade no plano. Gere os termos."
+    : "Sem direito à continuidade no plano. Não é preciso gerar os termos.";
+  $("baixar").disabled = $("baixarSep").disabled = !!d.tipo && !ok;
 }
 function conferir(d, avisar){
   const cpfOk = !d.cpf || cpfValido(d.cpf), emOk = !d.email || emailValido(d.email);
@@ -265,6 +297,8 @@ function conferir(d, avisar){
   $("email").classList.toggle("bad", !emOk); $("emailMsg").textContent = emOk ? "" : "E-mail incompleto.";
   if (!avisar) return true;
   const falta = [];
+  if (!d.tipo){ $("err").textContent = "Selecione o tipo de rescisão."; return false; }
+  if (!temDireito(d)){ $("err").textContent = "Esta rescisão não dá direito à continuidade no plano (só 81 e 95)."; return false; }
   if (!d.nome) falta.push("nome"); if (!d.cpf) falta.push("CPF"); if (!d.email) falta.push("e-mail");
   if (falta.length){ $("err").textContent = "Preencha: " + falta.join(", ") + "."; return false; }
   if (!cpfOk || !emOk){ $("err").textContent = "Corrija os campos marcados em vermelho."; return false; }
@@ -334,6 +368,12 @@ let fila = 0, timer = null;
 async function previa(){
   const id = ++fila, d = dados(), box = $("previa");
   $("dataTxt").textContent = localData();
+  mostrarTipo(d);
+  if (d.tipo && !temDireito(d)){
+    const op = $("tipo").selectedOptions[0].textContent;
+    box.innerHTML = `<div class="sem-direito"><b>Sem direito à continuidade no plano</b>A rescisão <b style="display:inline;font-size:inherit">${op}</b> não dá direito a manter o plano de saúde nem o odontológico. Só têm direito as rescisões 81 (sem justa causa, iniciativa da empresa) e 95 (comum acordo).</div>`;
+    return;
+  }
   if (!d.saude && !d.odonto){ box.innerHTML = '<p class="vazio">Marque ao menos um termo.</p>'; return; }
   try{
     const blocos = [];
@@ -356,6 +396,7 @@ async function previa(){
   }catch(e){ console.error(e); box.innerHTML = '<p class="vazio">Não foi possível montar a prévia. Verifique a conexão com a internet e recarregue a página.</p>'; }
 }
 function atualizar(){ conferir(dados(), false); clearTimeout(timer); timer = setTimeout(previa, 250); }
+$("tipo").addEventListener("change", () => { $("err").textContent = ""; atualizar(); });
 ["nome","cpf","email","docSaude","docOdonto"].forEach(id => $(id).addEventListener("input", atualizar));
 
 function baixarBytes(bytes, nome){
