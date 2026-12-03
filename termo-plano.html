@@ -155,6 +155,8 @@ button:disabled{opacity:.45;cursor:not-allowed;filter:none}
 .pendente b{color:var(--ink)}
 .pendente ul{margin:4px 0 0;padding-left:18px}
 main{flex-direction:column;align-items:center;gap:24px;overflow:visible}
+.app{grid-template-columns:340px minmax(0,1fr)} main{min-width:0} .lote{min-width:0}
+@media (max-width:900px){.app{grid-template-columns:minmax(0,1fr)}}
 .navbar{position:sticky;top:0;z-index:5;width:100%;max-width:1100px;display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,.08)}
 .navbar[hidden]{display:none}
 .navbar button{margin:0;width:auto;padding:8px 14px;font-size:13.5px;white-space:nowrap}
@@ -178,12 +180,23 @@ table.pessoas{width:100%;border-collapse:collapse;font-size:13px}
 .pessoas tr.sel td{background:color-mix(in srgb,var(--accent) 10%,transparent)}
 .pessoas tr.sem td{opacity:.55}
 .pessoas input,.pessoas select{padding:6px 8px;font-size:13px;border-radius:6px}
-.pessoas td.nome{font-weight:600;min-width:280px}
-.pessoas td.cpf{width:140px}.pessoas td.mot{width:200px}.pessoas td.st{width:120px;white-space:nowrap}
+.pessoas td.nome{font-weight:600;min-width:200px}.pessoas td.em{min-width:190px}
+.pessoas td.cpf{width:140px;min-width:130px}.pessoas td.mot{width:170px;min-width:150px}.pessoas td.st{width:120px;white-space:nowrap}
 .pessoas .bad{border-color:#c0392b !important}
 .x{all:unset;cursor:pointer;color:var(--muted);font-size:18px;line-height:1;padding:2px 6px;border-radius:6px}
 .x:hover{background:var(--field);color:var(--ink)}
 .vazio{color:var(--muted);margin:18px 0;text-align:center}
+.sn{display:inline-flex;border:1px solid var(--line);border-radius:7px;overflow:hidden;vertical-align:middle}
+.sn button{all:unset;cursor:pointer;padding:5px 10px;font-size:12.5px;font-weight:650;color:var(--muted);background:var(--field)}
+.sn button+button{border-left:1px solid var(--line)}
+.sn button[aria-pressed="true"].s{background:#2f8a4b;color:#fff}
+.sn button[aria-pressed="true"].n{background:#9aa3a0;color:#fff}
+.sn.vazio-sn{border-color:#e6b84f}
+.sn button:disabled{cursor:not-allowed;opacity:.5}
+.pessoas td.conv{width:96px;white-space:nowrap;text-align:center}
+.pessoas th.conv{text-align:center}
+.massa{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 12px;font-size:12.5px;color:var(--muted)}
+.massa b{color:var(--ink);font-weight:650}
 .previa{display:flex;flex-direction:column;gap:22px;align-items:center;width:100%}
 .previa h3{align-self:center;margin:6px 0 -10px;font-size:13px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
 .previa canvas{display:block;width:min(210mm,100%);height:auto;background:#fff;box-shadow:0 2px 18px rgba(0,0,0,.18)}
@@ -212,10 +225,7 @@ table.pessoas{width:100%;border-collapse:collapse;font-size:13px}
     <div class="hint">Sempre a data do dia em que o PDF é gerado.</div>
 
     <label>Termos</label>
-    <div class="docs">
-      <label><input type="checkbox" id="docSaude" checked><span>Plano de saúde · Paraná Clínicas<small>Declaração de ciência do direito à continuidade (3 páginas)</small></span></label>
-      <label><input type="checkbox" id="docOdonto" checked><span>Plano odontológico · Dental Uni<small>Termo de ciência – vínculo inativo (2 páginas)</small></span></label>
-    </div>
+    <div class="hint dica" style="margin-top:0">Na tabela, marque <b>Médico</b> e <b>Odonto</b> como Sim ou Não para cada colaborador. Só sai o termo do convênio marcado como Sim: médico = Paraná Clínicas, odonto = Dental Uni.</div>
 
     <button id="baixarZip">Baixar todos (ZIP)</button>
     <button id="baixarUm" class="btn2">Baixar PDF do selecionado</button>
@@ -237,9 +247,13 @@ table.pessoas{width:100%;border-collapse:collapse;font-size:13px}
       <h2>Colaboradores</h2>
       <p class="sub">Só as rescisões 81 (sem justa causa, iniciativa da empresa) e 95 (comum acordo) têm direito à continuidade no plano. Clique numa linha para ver a prévia.</p>
       <div class="resumo" id="resumo"></div>
+      <div class="massa" id="massa" hidden>Marcar para todos com direito:
+        <span><b>Médico</b> <span class="sn"><button type="button" class="s" data-todos="med" data-v="S">Sim</button><button type="button" class="n" data-todos="med" data-v="N">Não</button></span></span>
+        <span><b>Odonto</b> <span class="sn"><button type="button" class="s" data-todos="odo" data-v="S">Sim</button><button type="button" class="n" data-todos="odo" data-v="N">Não</button></span></span>
+      </div>
       <div class="tab-wrap">
         <table class="pessoas">
-          <thead><tr><th>Nome</th><th>Motivo</th><th>CPF</th><th>E-mail</th><th>Situação</th><th></th></tr></thead>
+          <thead><tr><th>Nome</th><th>Motivo</th><th class="conv" title="Convênio Médico – Paraná Clínicas">Médico</th><th class="conv" title="Convênio Odontológico – Dental Uni">Odonto</th><th>CPF</th><th>E-mail</th><th>Situação</th><th></th></tr></thead>
           <tbody id="rows"></tbody>
         </table>
       </div>
@@ -305,6 +319,8 @@ function acharPessoa(nome){
 function situacao(p){
   if (!p.motivo) return ["pend","Falta motivo"];
   if (!temDireito(p)) return ["nao","Sem direito"];
+  if (!p.med || !p.odo) return ["pend","Marcar convênios"];
+  if (p.med === "N" && p.odo === "N") return ["nao","Sem convênio"];
   const f = [];
   if (!p.nome) f.push("nome");
   if (!p.cpf) f.push("CPF"); else if (!cpfValido(p.cpf)) f.push("CPF inválido");
@@ -349,7 +365,7 @@ function importarTexto(txt){
     if (p){ let mudou = false;
       ["motivo","cpf","email"].forEach(k => { if (r[k] && p[k] !== r[k]){ p[k] = r[k]; mudou = true; } });
       if (mudou) completados++;
-    } else { pessoas.push({ id: ++uid, nome: r.nome, motivo: r.motivo || "", cpf: r.cpf || "", email: r.email || "" }); novos++; }
+    } else { pessoas.push({ id: ++uid, nome: r.nome, motivo: r.motivo || "", cpf: r.cpf || "", email: r.email || "", med:"", odo:"" }); novos++; }
   });
   return { novos, completados, ignoradas };
 }
@@ -381,7 +397,9 @@ $("cadFile").addEventListener("change", async e => {
         const iN = cab.findIndex(c => /^NOME( COMPLETO| DO (FUNCIONARIO|COLABORADOR|EMPREGADO))?$/.test(c));
         const iC = cab.findIndex(c => /^CPF\b/.test(c));
         const iE = cab.findIndex(c => /^E ?MAIL\b|^EMAIL\b/.test(c));
-        if (iN < 0 || (iC < 0 && iE < 0)) continue;
+        const iM = cab.findIndex(c => /MEDIC|SAUDE/.test(c) && !/ODONTO/.test(c));
+        const iO = cab.findIndex(c => /ODONTO|DENTAL/.test(c));
+        if (iN < 0 || (iC < 0 && iE < 0 && iM < 0 && iO < 0)) continue;
         achouCab = true;
         for (const lin of linhas.slice(h+1)){
           const p = acharPessoa(String(lin[iN]||"")); if (!p) continue;
@@ -389,6 +407,9 @@ $("cadFile").addEventListener("change", async e => {
           if (iC >= 0 && !cpfValido(p.cpf) && cpfValido(String(lin[iC]))){ p.cpf = mascaraCpf(String(lin[iC]).padStart(11,"0")); m = true; }
           const em = iE >= 0 ? String(lin[iE]).trim().toLowerCase() : "";
           if (em && !emailValido(p.email) && emailValido(em)){ p.email = em; m = true; }
+          const sn = v => { v = chave(String(v)); return /^(S|SIM|X)$/.test(v) ? "S" : /^(N|NAO)$/.test(v) ? "N" : ""; };
+          if (iM >= 0 && !p.med && sn(lin[iM])){ p.med = sn(lin[iM]); m = true; }
+          if (iO >= 0 && !p.odo && sn(lin[iO])){ p.odo = sn(lin[iO]); m = true; }
           if (m) cruz++;
         }
         break;
@@ -401,6 +422,13 @@ $("cadFile").addEventListener("change", async e => {
 });
 
 /* ---------- Tabela ---------- */
+const snHtml = (p, k, off) => `<span class="sn ${!off && !p[k] ? "vazio-sn" : ""}" role="group" aria-label="${k === "med" ? "Convênio Médico" : "Convênio Odontológico"}">`
+  + `<button type="button" class="s" data-sn="${k}" data-v="S" aria-pressed="${p[k]==="S"}" ${off?"disabled":""}>Sim</button>`
+  + `<button type="button" class="n" data-sn="${k}" data-v="N" aria-pressed="${p[k]==="N"}" ${off?"disabled":""}>Não</button></span>`;
+$("massa").addEventListener("click", e => {
+  const b = e.target.closest("[data-todos]"); if (!b) return;
+  pessoas.filter(temDireito).forEach(p => p[b.dataset.todos] = b.dataset.v); render();
+});
 function render(){
   const tb = $("rows");
   $("semLinhas").hidden = pessoas.length > 0;
@@ -410,13 +438,16 @@ function render(){
     return `<tr data-id="${p.id}" class="${p.id === selId ? "sel" : ""} ${p.motivo && !dir ? "sem" : ""}">
       <td class="nome"><input data-k="nome" value="${esc(p.nome)}" aria-label="Nome"></td>
       <td class="mot"><select data-k="motivo" aria-label="Motivo"><option value="">Selecione…</option>${Object.entries(MOTIVOS).map(([k,v]) => `<option value="${k}" ${k===p.motivo?"selected":""}>${v}</option>`).join("")}</select></td>
+      <td class="conv">${snHtml(p, "med", p.motivo && !dir)}</td>
+      <td class="conv">${snHtml(p, "odo", p.motivo && !dir)}</td>
       <td class="cpf"><input data-k="cpf" inputmode="numeric" maxlength="14" class="${cpfBad?"bad":""}" value="${esc(p.cpf)}" placeholder="000.000.000-00" aria-label="CPF" ${p.motivo && !dir ? "disabled" : ""}></td>
-      <td><input data-k="email" type="email" class="${emBad?"bad":""}" value="${esc(p.email)}" placeholder="nome@exemplo.com" aria-label="E-mail" ${p.motivo && !dir ? "disabled" : ""}></td>
+      <td class="em"><input data-k="email" type="email" class="${emBad?"bad":""}" value="${esc(p.email)}" placeholder="nome@exemplo.com" aria-label="E-mail" ${p.motivo && !dir ? "disabled" : ""}></td>
       <td class="st"><span class="chip ${cls}">${txt}</span></td>
       <td><button class="x" data-del="${p.id}" title="Remover" aria-label="Remover">×</button></td></tr>`;
   }).join("");
-  const ok = pessoas.filter(pronto).length, pend = pessoas.filter(p => situacao(p)[0] === "pend").length, nao = pessoas.filter(p => p.motivo && !temDireito(p)).length;
-  $("resumo").innerHTML = pessoas.length ? `<span class="chip">${pessoas.length} na lista</span><span class="chip ok">${ok} pronto(s)</span>${pend?`<span class="chip pend">${pend} pendente(s)</span>`:""}${nao?`<span class="chip nao">${nao} sem direito</span>`:""}` : "";
+  const ok = pessoas.filter(pronto).length, pend = pessoas.filter(p => situacao(p)[0] === "pend").length, nao = pessoas.filter(p => p.motivo && !temDireito(p)).length; const semc = pessoas.filter(p => situacao(p)[1] === "Sem convênio").length;
+  $("resumo").innerHTML = pessoas.length ? `<span class="chip">${pessoas.length} na lista</span><span class="chip ok">${ok} pronto(s)</span>${pend?`<span class="chip pend">${pend} pendente(s)</span>`:""}${nao?`<span class="chip nao">${nao} sem direito</span>`:""}${semc?`<span class="chip nao">${semc} sem convênio</span>`:""}` : "";
+  $("massa").hidden = !pessoas.some(temDireito);
   $("baixarZip").disabled = !ok;
   $("baixarZip").textContent = ok > 1 ? `Baixar todos (ZIP, ${ok} PDFs)` : "Baixar todos (ZIP)";
   const sel = pessoas.find(p => p.id === selId);
@@ -456,6 +487,9 @@ document.addEventListener("keydown", e => {
   else if (e.key === "ArrowLeft" || e.key === "PageUp"){ e.preventDefault(); irPara(-1); }
 });
 $("rows").addEventListener("click", e => {
+  const sn = e.target.closest("[data-sn]");
+  if (sn){ const p = pessoas.find(x => x.id === +sn.closest("tr").dataset.id);
+    if (p){ p[sn.dataset.sn] = sn.dataset.v; selId = p.id; render(); } return; }
   const del = e.target.closest("[data-del]");
   if (del){ pessoas = pessoas.filter(p => p.id !== +del.dataset.del); if (selId === +del.dataset.del) selId = null; render(); return; }
   const tr = e.target.closest("tr[data-id]"); if (!tr || +tr.dataset.id === selId) return;
@@ -479,10 +513,9 @@ $("rows").addEventListener("input", e => {
     render(); if (dk){ const el = document.querySelector(`#rows tr[data-id="${p.id}"] [data-k="${dk}"]`); if (el){ el.focus(); try{ el.setSelectionRange(pos,pos); }catch(_){} } } }, 700);
 });
 let rTimer = null;
-$("addLinha").addEventListener("click", () => { pessoas.push({ id: ++uid, nome:"", motivo:"", cpf:"", email:"" }); selId = uid; render();
+$("addLinha").addEventListener("click", () => { pessoas.push({ id: ++uid, nome:"", motivo:"", cpf:"", email:"", med:"", odo:"" }); selId = uid; render();
   const el = document.querySelector(`#rows tr[data-id="${uid}"] [data-k="nome"]`); if (el) el.focus(); });
 $("limpar").addEventListener("click", () => { if (pessoas.length && !confirm("Limpar a lista de colaboradores?")) return; pessoas = []; selId = null; render(); });
-["docSaude","docOdonto"].forEach(id => $(id).addEventListener("change", agendarPrevia));
 
 /* ---------- Escrita sobre o modelo ---------- */
 const cache = {};
@@ -530,9 +563,10 @@ async function termoOdonto(d){
   escrever(p2, f, d.email, { center:416.8, base:691, maxW:205, size:10.5 });
   return doc;
 }
-const docs = () => ({ saude: $("docSaude").checked, odonto: $("docOdonto").checked });
+/* termos de cada colaborador conforme Médico / Odonto = Sim */
+const docs = p => ({ saude: !!p && p.med === "S", odonto: !!p && p.odo === "S" });
 async function pdfPessoa(p){
-  const o = docs(), out = await PDFLib.PDFDocument.create();
+  const o = docs(p), out = await PDFLib.PDFDocument.create();
   for (const src of [o.saude && await termoSaude(p), o.odonto && await termoOdonto(p)].filter(Boolean))
     (await out.copyPages(src, src.getPageIndices())).forEach(pg => out.addPage(pg));
   out.setTitle("Termos de continuidade do plano - " + p.nome);
@@ -543,15 +577,16 @@ async function pdfPessoa(p){
 let fila = 0, pTimer = null;
 function agendarPrevia(){ clearTimeout(pTimer); pTimer = setTimeout(previa, 250); }
 async function previa(){
-  const id = ++fila, box = $("previa"), o = docs();
+  const id = ++fila, box = $("previa");
   $("dataTxt").textContent = localData();
-  const p = pessoas.find(x => x.id === selId);
+  const p = pessoas.find(x => x.id === selId), o = docs(p);
   if (!p){ box.innerHTML = pessoas.length ? '<p class="vazio">Clique num colaborador para ver a prévia.</p>' : ""; return; }
   if (p.motivo && !temDireito(p)){
     box.innerHTML = `<div class="sem-direito"><b>Sem direito à continuidade no plano</b>A rescisão <b style="display:inline;font-size:inherit">${esc(MOTIVOS[p.motivo])}</b> de ${esc(p.nome)} não dá direito a manter o plano de saúde nem o odontológico. Só têm direito as rescisões 81 e 95.</div>`;
     return;
   }
-  if (!o.saude && !o.odonto){ box.innerHTML = '<p class="vazio">Marque ao menos um termo.</p>'; return; }
+  if (!p.med || !p.odo){ box.innerHTML = `<p class="vazio">Marque <b>Médico</b> e <b>Odonto</b> (Sim ou Não) de ${esc(p.nome || "este colaborador")} na tabela para ver os termos.</p>`; return; }
+  if (!o.saude && !o.odonto){ box.innerHTML = `<div class="sem-direito"><b>Sem convênio</b>${esc(p.nome)} não tem convênio médico nem odontológico marcado como Sim, então não há termo a gerar.</div>`; return; }
   try{
     const blocos = [];
     if (o.saude) blocos.push(["Plano de saúde · Paraná Clínicas · " + p.nome, await (await termoSaude(p)).save()]);
@@ -580,11 +615,7 @@ function baixarBlob(blob, nome){
   setTimeout(() => URL.revokeObjectURL(url), 4000);
 }
 const nomeArq = p => `Termos de continuidade do plano - ${chave(p.nome)}.pdf`;
-function conferirDocs(){
-  const o = docs();
-  if (!o.saude && !o.odonto){ $("err").textContent = "Marque ao menos um termo."; return false; }
-  $("err").textContent = ""; return true;
-}
+function conferirDocs(){ $("err").textContent = ""; return true; }
 $("baixarUm").addEventListener("click", async () => {
   const p = pessoas.find(x => x.id === selId);
   if (!p || !pronto(p)){ $("err").textContent = "Selecione um colaborador pronto na lista."; return; }
