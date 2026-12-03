@@ -139,135 +139,259 @@ h1{font-size:1.15rem;font-weight:700}
   <img class="barras" src="data:image/png;base64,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" alt="">
 </header>
 <style>
-/* ---------- Termos de continuidade do plano (em lote) ---------- */
-textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--field);color:var(--ink);font:inherit;font-size:13px;resize:vertical;min-height:110px}
-textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
-.fixo{padding:10px 12px;border:1px dashed var(--line);border-radius:8px;font-size:14px;color:var(--ink);background:transparent}
-.docs{display:grid;gap:8px;margin-top:4px}
-.docs label{display:flex;gap:10px;align-items:flex-start;margin:0;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--field);font-weight:600;cursor:pointer}
-.docs input{width:auto;margin:3px 0 0;accent-color:var(--accent)}
-.docs small{display:block;font-weight:400;color:var(--muted);font-size:12px}
-.msg-ok{color:var(--accent)}
-.btn2{margin-top:10px;background:transparent;color:var(--ink);border:1px solid var(--line)}
-button:disabled{opacity:.45;cursor:not-allowed;filter:none}
-.mini{margin:8px 0 0;width:auto;padding:8px 12px;font-size:13px}
-.pendente{margin-top:18px;padding:10px 12px;border-radius:8px;background:var(--field);border:1px solid var(--line);font-size:12.5px;color:var(--muted);line-height:1.5}
-.pendente b{color:var(--ink)}
-.pendente ul{margin:4px 0 0;padding-left:18px}
-main{flex-direction:column;align-items:center;gap:24px;overflow:visible}
-.app{grid-template-columns:340px minmax(0,1fr)} main{min-width:0} .lote{min-width:0}
-@media (max-width:900px){.app{grid-template-columns:minmax(0,1fr)}}
-.navbar{position:sticky;top:0;z-index:5;width:100%;max-width:1100px;display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,.08)}
-.navbar[hidden]{display:none}
-.navbar button{margin:0;width:auto;padding:8px 14px;font-size:13.5px;white-space:nowrap}
-.navbar .quem{flex:1;min-width:0;text-align:center;line-height:1.3}
-.navbar .quem b{display:block;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.navbar .quem small{color:var(--muted);font-size:12.5px}
-.navbar .chip{margin-left:6px}
-.lote{width:100%;max-width:1100px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
-.lote h2{font-size:16px;margin:0 0 2px}
-.lote .sub{margin:0 0 12px}
-.resumo{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-.chip{font-size:12px;font-weight:650;padding:3px 10px;border-radius:99px;background:var(--field);border:1px solid var(--line);color:var(--muted)}
-.chip.ok{background:#e8f3ea;border-color:#b9dcc0;color:#22663a}
-.chip.pend{background:#fff5e0;border-color:#f0d49a;color:#8a5a00}
-.chip.nao{background:#fdf0f0;border-color:#e8c2c2;color:#9b2c2c}
-.tab-wrap{overflow-x:auto}
-table.pessoas{width:100%;border-collapse:collapse;font-size:13px}
-.pessoas th{text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:650;padding:6px 6px;border-bottom:1px solid var(--line)}
-.pessoas td{padding:5px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
-.pessoas tr{cursor:pointer}
-.pessoas tr.sel td{background:color-mix(in srgb,var(--accent) 10%,transparent)}
-.pessoas tr.sem td{opacity:.55}
-.pessoas input,.pessoas select{padding:6px 8px;font-size:13px;border-radius:6px}
-.pessoas td.nome{font-weight:600;min-width:200px}.pessoas td.em{min-width:190px}
-.pessoas td.cpf{width:140px;min-width:130px}.pessoas td.mot{width:170px;min-width:150px}.pessoas td.st{width:120px;white-space:nowrap}
-.pessoas .bad{border-color:#c0392b !important}
-.x{all:unset;cursor:pointer;color:var(--muted);font-size:18px;line-height:1;padding:2px 6px;border-radius:6px}
-.x:hover{background:var(--field);color:var(--ink)}
-.vazio{color:var(--muted);margin:18px 0;text-align:center}
-.sn{display:inline-flex;border:1px solid var(--line);border-radius:7px;overflow:hidden;vertical-align:middle}
-.sn button{all:unset;cursor:pointer;padding:5px 10px;font-size:12.5px;font-weight:650;color:var(--muted);background:var(--field)}
-.sn button+button{border-left:1px solid var(--line)}
-.sn button[aria-pressed="true"].s{background:#2f8a4b;color:#fff}
-.sn button[aria-pressed="true"].n{background:#9aa3a0;color:#fff}
-.sn.vazio-sn{border-color:#e6b84f}
-.sn button:disabled{cursor:not-allowed;opacity:.5}
-.pessoas td.conv{width:96px;white-space:nowrap;text-align:center}
-.pessoas th.conv{text-align:center}
-.massa{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 12px;font-size:12.5px;color:var(--muted)}
-.massa b{color:var(--ink);font-weight:650}
-.previa{display:flex;flex-direction:column;gap:22px;align-items:center;width:100%}
-.previa h3{align-self:center;margin:6px 0 -10px;font-size:13px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
-.previa canvas{display:block;width:min(210mm,100%);height:auto;background:#fff;box-shadow:0 2px 18px rgba(0,0,0,.18)}
-.sem-direito{max-width:520px;margin:10px auto 0;padding:18px 20px;border-radius:10px;border:1px solid #e2b4b4;background:#fdf3f3;color:#7a2323;line-height:1.5}
-.sem-direito b{display:block;font-size:16px;margin-bottom:4px}
+/* =====================================================================
+   Termos de continuidade do plano · layout de trabalho em lote
+   ===================================================================== */
+:root{
+  --ok:#2f8a4b; --ok-soft:color-mix(in srgb,#2f8a4b 13%,transparent);
+  --warn:#a86b00; --warn-soft:color-mix(in srgb,#e3a21a 18%,transparent);
+  --no:#b23b3b; --no-soft:color-mix(in srgb,#d14b4b 13%,transparent);
+  --wap-green:#79ba51; --wap-yellow:#f8bb47; --wap-pink:#de3e62; --wap-teal:#219ba8;
+  --r:14px; --shadow:0 1px 2px rgba(16,24,20,.05),0 6px 22px rgba(16,24,20,.06);
+}
+@media (prefers-color-scheme: dark){ :root{ --ok:#6fc98a; --warn:#f0b445; --no:#f08a8a; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);} .seg button[aria-pressed="true"].s{color:#0e2416 !important} }
+html.embed .ws{min-height:100vh}
+
+.ws{max-width:1500px;margin:0 auto;padding:22px 24px 40px;display:flex;flex-direction:column;gap:18px}
+.ws *{box-sizing:border-box}
+.ws button{margin:0;width:auto}
+.ws label{margin:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.eyebrow{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+
+/* ---------- botões ---------- */
+.b{font:inherit;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:10px;padding:9px 16px;font-weight:650;font-size:14px;cursor:pointer;transition:background .15s,border-color .15s,filter .15s;white-space:nowrap;text-decoration:none}
+.b svg{width:17px;height:17px;flex:none}
+.b.pri{background:var(--accent);color:var(--accent-ink)}
+.b.pri:hover{filter:brightness(1.08)}
+.b.sec{background:var(--panel);color:var(--ink);border-color:var(--line)}
+.b.sec:hover{background:var(--field)}
+.b.ghost{background:transparent;color:var(--muted);padding:7px 10px}
+.b.ghost:hover{color:var(--ink);background:var(--field)}
+.b.lg{padding:12px 20px;font-size:15px}
+.b:disabled{opacity:.45;cursor:not-allowed;filter:none}
+.b:focus-visible,.seg button:focus-visible,.item:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* ---------- 1. importação ---------- */
+.imp{display:grid;grid-template-columns:auto 1fr auto;gap:0;overflow:hidden}
+.imp-n{display:grid;place-items:center;width:58px;background:color-mix(in srgb,var(--accent) 8%,transparent);border-right:1px solid var(--line);font-weight:800;color:var(--accent);font-size:20px}
+.imp-area{padding:14px 16px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.imp-area textarea{width:100%;min-height:78px;max-height:220px;resize:vertical;border:1px dashed color-mix(in srgb,var(--accent) 45%,var(--line));border-radius:10px;background:var(--field);color:var(--ink);padding:10px 12px;font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,monospace}
+.imp-area textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-style:solid}
+.imp-acoes{display:flex;flex-direction:column;justify-content:center;gap:8px;padding:14px 18px;border-left:1px solid var(--line);min-width:250px}
+.msg{font-size:12.5px;color:var(--muted);min-height:18px}
+.msg .ok{color:var(--ok);font-weight:650}
+
+/* ---------- 2. resumo ---------- */
+.barra{display:flex;flex-wrap:wrap;align-items:stretch;gap:12px}
+.kpis{display:flex;gap:10px;flex-wrap:wrap}
+.kpi{min-width:112px;padding:10px 14px;display:flex;flex-direction:column;gap:2px;border-left:4px solid var(--line)}
+.kpi b{font-size:24px;line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi span{font-size:12px;color:var(--muted);font-weight:600}
+.kpi.ok{border-left-color:var(--ok)} .kpi.ok b{color:var(--ok)}
+.kpi.pend{border-left-color:#e3a21a} .kpi.pend b{color:var(--warn)}
+.kpi.nao{border-left-color:#d14b4b} .kpi.nao b{color:var(--no)}
+.meta{flex:1;min-width:260px;padding:10px 16px;display:flex;flex-direction:column;justify-content:center;gap:3px;font-size:13px}
+.meta div{display:flex;gap:8px;align-items:baseline}
+.meta .eyebrow{min-width:64px}
+.zipbox{display:flex;align-items:center;padding:10px 14px}
+
+/* ---------- 3. área de trabalho ---------- */
+.trab{display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr);gap:18px;align-items:start}
+.lista{position:sticky;top:12px;display:flex;flex-direction:column;max-height:calc(100vh - 24px);overflow:hidden}
+.lista-top{padding:14px 16px 10px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.lista-top h2{margin:0;font-size:16px;display:flex;align-items:center;gap:8px}
+.lista-top h2 small{font-weight:600;color:var(--muted);font-size:12.5px}
+.filtros{display:flex;gap:6px;flex-wrap:wrap}
+.filtro{all:unset;cursor:pointer;font-size:12px;font-weight:650;padding:4px 10px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}
+.filtro[aria-pressed="true"]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.todos{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.todos b{color:var(--ink);font-weight:650}.todos .grp{display:inline-flex;align-items:center;gap:6px}
+.itens{overflow:auto;padding:6px;display:flex;flex-direction:column;gap:2px;min-height:120px}
+.item{all:unset;display:grid;grid-template-columns:10px 1fr auto;gap:10px;align-items:center;padding:10px 10px 10px 12px;border-radius:10px;cursor:pointer;position:relative}
+.item:hover{background:var(--field)}
+.item.sel{background:color-mix(in srgb,var(--accent) 11%,transparent)}
+.item.sel::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:3px;border-radius:3px;background:var(--accent)}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.dot.ok{background:var(--ok)} .dot.pend{background:#e3a21a} .dot.nao{background:#d14b4b}
+.item .nm{display:block;font-weight:650;font-size:13.5px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item .sb{font-size:12px;color:var(--muted);margin-top:2px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.item.off .nm{color:var(--muted);font-weight:600}
+.tag{font-size:10.5px;font-weight:750;letter-spacing:.02em;padding:1px 6px;border-radius:5px;border:1px solid var(--line);color:var(--muted)}
+.tag.on{border-color:transparent;background:var(--ok-soft);color:var(--ok)}
+.lista-pe{border-top:1px solid var(--line);padding:8px 10px;display:flex;justify-content:space-between}
+.vazio{padding:26px 18px;text-align:center;color:var(--muted);font-size:13.5px;line-height:1.5}
+.vazio b{display:block;color:var(--ink);font-size:15px;margin-bottom:4px}
+
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:99px;white-space:nowrap;background:var(--field);color:var(--muted)}
+.chip.ok{background:var(--ok-soft);color:var(--ok)}
+.chip.pend{background:var(--warn-soft);color:var(--warn)}
+.chip.nao{background:var(--no-soft);color:var(--no)}
+
+/* ---------- detalhe ---------- */
+.det{min-width:0;display:flex;flex-direction:column;gap:16px}
+.det-cab{position:sticky;top:12px;z-index:5;overflow:hidden}
+.nav{display:flex;align-items:center;gap:12px;padding:12px 14px}
+.nav .quem{flex:1;min-width:0;text-align:center}
+.nav .quem b{display:block;font-size:17px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nav .quem small{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-size:12.5px;margin-top:2px}
+.docs-puxados{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 14px;border-top:1px solid var(--line);background:color-mix(in srgb,var(--field) 70%,transparent)}
+.doc{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:9px;padding:6px 12px 6px 8px;border-radius:10px;border:1px solid var(--line);background:var(--panel);font-size:13px}
+.doc:hover{border-color:var(--accent)}
+.doc i{display:grid;place-items:center;width:26px;height:26px;border-radius:7px;font-style:normal;font-size:11px;font-weight:800;color:#fff}
+.doc i.pc{background:#d62d3a}.doc i.du{background:#9b1c22}
+.doc b{font-weight:650}.doc small{color:var(--muted);font-size:12px}
+.doc.off{cursor:default;opacity:.6;border-style:dashed}
+.doc.off:hover{border-color:var(--line)}
+.docs-puxados .nada{font-size:13px;color:var(--muted)}
+
+.form{padding:16px 18px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px 16px}
+.f{display:flex;flex-direction:column;gap:6px;min-width:0}
+.f > span{font-size:12px;font-weight:650;color:var(--muted)}
+.f input,.f select{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:var(--field);color:var(--ink);font:inherit;font-size:14px}
+.f input:focus,.f select:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+.f input.bad{border-color:var(--no);background:var(--no-soft)}
+.f small.err{color:var(--no);font-size:12px;min-height:0;margin:0}.f small.err:empty{display:none}
+.c12{grid-column:span 12}.c2{grid-column:span 2}.c6{grid-column:span 6}.c5{grid-column:span 5}.c4{grid-column:span 4}.c3{grid-column:span 3}.c7{grid-column:span 7}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--field);width:100%}
+.seg button{all:unset;flex:1;text-align:center;cursor:pointer;padding:9px 0;font-size:14px;font-weight:650;color:var(--muted)}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed="true"].s{background:var(--ok);color:#fff}
+.seg button[aria-pressed="true"].n{background:#7c8682;color:#fff}
+.seg.falta{border-color:#e3a21a;box-shadow:0 0 0 3px var(--warn-soft)}
+.seg.mini{width:auto}.seg.mini button{padding:4px 10px;font-size:12px}
+.f .op{font-size:11.5px;color:var(--muted)}
+.fixos{grid-column:span 12;display:flex;flex-wrap:wrap;gap:6px 18px;padding-top:12px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--muted)}
+.fixos b{color:var(--ink);font-weight:650}
+.fixos details{flex-basis:100%}
+.fixos summary{cursor:pointer;font-weight:650;color:var(--ink)}
+.fixos ul{margin:6px 0 0;padding-left:18px;line-height:1.6}
+
+.sem{padding:28px;text-align:center;border-style:dashed;color:var(--muted);line-height:1.55}
+.sem b{display:block;color:var(--ink);font-size:17px;margin-bottom:4px}
+.sem.nao{border-color:color-mix(in srgb,#d14b4b 45%,var(--line));background:var(--no-soft)}
+.sem.nao b{color:var(--no)}
+
+.paginas{display:flex;flex-direction:column;align-items:center;gap:20px}
+.paginas h3{scroll-margin-top:190px;margin:8px 0 -6px;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.paginas h3::before,.paginas h3::after{content:"";width:40px;height:1px;background:var(--line)}
+.paginas canvas{display:block;width:min(210mm,100%);height:auto;background:#fff;border-radius:3px;box-shadow:0 1px 3px rgba(0,0,0,.12),0 10px 30px rgba(0,0,0,.10)}
+
+.erro{color:var(--no);font-size:13px;font-weight:600}
+
+@media (max-width:1100px){
+  .trab{grid-template-columns:minmax(0,1fr)}
+  .lista{position:static;max-height:420px}
+  .c5,.c7,.c4,.c3,.c6{grid-column:span 6}.c2{grid-column:span 3}
+}
+@media (max-width:720px){
+  .ws{padding:14px 12px 30px}
+  .imp{grid-template-columns:1fr}.imp-n{display:none}.imp-acoes{border-left:0;border-top:1px solid var(--line);min-width:0}
+  .c5,.c7,.c4,.c3,.c6{grid-column:span 12}.c2{grid-column:span 6}
+  .nav .b span{display:none}
+}
 </style>
-<div class="app">
-  <aside>
-    <p class="sub">Cole as linhas da planilha de rescisões. Quem for 81 ou 95 entra com os termos; os demais ficam marcados como sem direito.</p>
 
-    <label for="cola">Colar do Excel</label>
-    <textarea id="cola" autocomplete="off" placeholder="Copie as colunas de NOME até MOTIVO e cole aqui. Ex.:&#10;JEAN RUDNICK	02/12/2026	11/12/2026	81 - RESCISAO SJC INICIAT. EMPRESA&#10;&#10;Para completar CPF e e-mail, cole também linhas com nome, CPF e e-mail."></textarea>
-    <button id="importar" class="mini">Trazer para a lista</button>
-    <div class="hint" id="colaMsg">Se o nome já estiver na lista, os dados que faltam são completados.</div>
-
-    <label>CPF e e-mail por planilha <span style="font-weight:400;color:var(--muted)">(opcional)</span></label>
-    <button id="btnCad" class="btn2 mini" type="button">Escolher planilha de cadastro</button>
-    <input type="file" id="cadFile" accept=".xlsx,.xls,.xlsm,.csv" hidden>
-    <div class="hint" id="cadMsg">Uma planilha com colunas NOME, CPF e E-MAIL. O cruzamento é pelo nome.</div>
-
-    <label>Empresa</label>
-    <div class="fixo">FRESNOMAQ INDÚSTRIA DE MÁQUINAS SA</div>
-
-    <label>Local e data</label>
-    <div class="fixo" id="dataTxt"></div>
-    <div class="hint">Sempre a data do dia em que o PDF é gerado.</div>
-
-    <label>Termos</label>
-    <div class="hint dica" style="margin-top:0">Na tabela, marque <b>Médico</b> e <b>Odonto</b> como Sim ou Não para cada colaborador. Só sai o termo do convênio marcado como Sim: médico = Paraná Clínicas, odonto = Dental Uni.</div>
-
-    <button id="baixarZip">Baixar todos (ZIP)</button>
-    <button id="baixarUm" class="btn2">Baixar PDF do selecionado</button>
-    <div class="err" id="err"></div>
-
-    <div class="pendente">
-      <b>Ficam em branco no PDF</b> (preenchimento à mão):
-      <ul>
-        <li>Opto / Não opto e dependentes – pelo colaborador</li>
-        <li>Paraná Clínicas: telefones, motivo do desligamento e contribuição (sim/não, anos e meses)</li>
-        <li>Dental Uni: nº de registro no plano</li>
-        <li>Assinaturas</li>
-      </ul>
+<div class="ws">
+  <!-- 1. Importar -->
+  <section class="card imp" aria-labelledby="impT">
+    <div class="imp-n" aria-hidden="true">1</div>
+    <div class="imp-area">
+      <label class="eyebrow" id="impT" for="cola">Cole as linhas da planilha de rescisões</label>
+      <textarea id="cola" autocomplete="off" spellcheck="false" placeholder="Copie as colunas de NOME até MOTIVO no Excel e cole aqui (Ctrl+V). Ex.:&#10;JEAN RUDNICK   02/12/2026   11/12/2026   81 - RESCISAO SJC INICIAT. EMPRESA&#10;Para completar CPF e e-mail, cole também linhas com nome, CPF e e-mail."></textarea>
+      <div class="msg" id="colaMsg" aria-live="polite">Ao colar, os colaboradores entram na lista. Se o nome já estiver lá, os dados que faltam são completados.</div>
     </div>
-  </aside>
-
-  <main>
-    <section class="lote">
-      <h2>Colaboradores</h2>
-      <p class="sub">Só as rescisões 81 (sem justa causa, iniciativa da empresa) e 95 (comum acordo) têm direito à continuidade no plano. Clique numa linha para ver a prévia.</p>
-      <div class="resumo" id="resumo"></div>
-      <div class="massa" id="massa" hidden>Marcar para todos com direito:
-        <span><b>Médico</b> <span class="sn"><button type="button" class="s" data-todos="med" data-v="S">Sim</button><button type="button" class="n" data-todos="med" data-v="N">Não</button></span></span>
-        <span><b>Odonto</b> <span class="sn"><button type="button" class="s" data-todos="odo" data-v="S">Sim</button><button type="button" class="n" data-todos="odo" data-v="N">Não</button></span></span>
-      </div>
-      <div class="tab-wrap">
-        <table class="pessoas">
-          <thead><tr><th>Nome</th><th>Motivo</th><th class="conv" title="Convênio Médico – Paraná Clínicas">Médico</th><th class="conv" title="Convênio Odontológico – Dental Uni">Odonto</th><th>CPF</th><th>E-mail</th><th>Situação</th><th></th></tr></thead>
-          <tbody id="rows"></tbody>
-        </table>
-      </div>
-      <p class="vazio" id="semLinhas">Nenhum colaborador ainda. Cole as linhas da planilha ao lado.</p>
-      <button id="addLinha" class="btn2 mini" type="button">Adicionar linha</button>
-      <button id="limpar" class="btn2 mini" type="button">Limpar lista</button>
-    </section>
-    <div class="navbar" id="navbar" hidden>
-      <button id="antes" class="btn2" type="button" title="Colaborador anterior (←)">◀ Anterior</button>
-      <div class="quem"><b id="navNome"></b><small id="navPos"></small></div>
-      <button id="depois" type="button" title="Próximo colaborador (→)">Próximo ▶</button>
+    <div class="imp-acoes">
+      <button class="b pri" id="importar" type="button">Trazer para a lista</button>
+      <button class="b sec" id="btnCad" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h8"/></svg>
+        Planilha de cadastro</button>
+      <input type="file" id="cadFile" accept=".xlsx,.xls,.xlsm,.csv" hidden>
+      <div class="msg" id="cadMsg">NOME, CPF, E-MAIL e, se tiver, convênio médico/odonto.</div>
     </div>
-    <div class="previa" id="previa"></div>
-  </main>
+  </section>
+
+  <!-- 2. Resumo -->
+  <section class="barra" aria-label="Resumo">
+    <div class="kpis">
+      <div class="card kpi"><b id="kTot">0</b><span>na lista</span></div>
+      <div class="card kpi ok"><b id="kOk">0</b><span>prontos</span></div>
+      <div class="card kpi pend"><b id="kPend">0</b><span>pendentes</span></div>
+      <div class="card kpi nao"><b id="kNao">0</b><span>sem direito ou convênio</span></div>
+    </div>
+    <div class="card meta">
+      <div><span class="eyebrow">Empresa</span><b>FRESNOMAQ INDÚSTRIA DE MÁQUINAS SA</b></div>
+      <div><span class="eyebrow">Data</span><b id="dataTxt"></b><span style="font-size:12px">· sempre a data em que o PDF é gerado</span></div>
+    </div>
+    <div class="card zipbox">
+      <button class="b pri lg" id="baixarZip" type="button" disabled>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+        <span id="zipTxt">Baixar todos (ZIP)</span></button>
+    </div>
+  </section>
+  <div class="erro" id="err" role="alert"></div>
+
+  <!-- 3. Trabalho -->
+  <section class="trab">
+    <div class="card lista" role="region" aria-label="Colaboradores">
+      <div class="lista-top">
+        <h2>Colaboradores <small id="lstCount"></small></h2>
+        <div class="filtros" role="group" aria-label="Filtrar">
+          <button class="filtro" data-f="todos" aria-pressed="true">Todos</button>
+          <button class="filtro" data-f="ok" aria-pressed="false">Prontos</button>
+          <button class="filtro" data-f="pend" aria-pressed="false">Pendentes</button>
+          <button class="filtro" data-f="nao" aria-pressed="false">Sem direito</button>
+        </div>
+        <div class="todos" id="massa" hidden>Para todos com direito:
+          <span class="grp"><b>Médico</b><span class="seg mini"><button type="button" class="s" data-todos="med" data-v="S">Sim</button><button type="button" class="n" data-todos="med" data-v="N">Não</button></span></span>
+          <span class="grp"><b>Odonto</b><span class="seg mini"><button type="button" class="s" data-todos="odo" data-v="S">Sim</button><button type="button" class="n" data-todos="odo" data-v="N">Não</button></span></span>
+        </div>
+      </div>
+      <div class="itens" id="itens" role="listbox" aria-label="Lista de colaboradores"></div>
+      <div class="lista-pe">
+        <button class="b ghost" id="addLinha" type="button">+ Adicionar manualmente</button>
+        <button class="b ghost" id="limpar" type="button">Limpar lista</button>
+      </div>
+    </div>
+
+    <div class="det" id="det">
+      <div class="card det-cab" id="detCab" hidden>
+        <div class="nav">
+          <button class="b sec" id="antes" type="button" title="Colaborador anterior (←)">◀ <span>Anterior</span></button>
+          <div class="quem"><b id="navNome"></b><small><span id="navPos"></span><span id="navSt"></span></small></div>
+          <button class="b sec" id="baixarUm" type="button" title="Baixar o PDF deste colaborador">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg><span>PDF</span></button>
+          <button class="b pri" id="depois" type="button" title="Próximo colaborador (→)"><span>Próximo</span> ▶</button>
+        </div>
+        <div class="docs-puxados" id="docsPuxados" aria-live="polite"></div>
+      </div>
+
+      <div class="card form" id="form" hidden>
+        <label class="f c7"><span>Nome do beneficiário titular</span><input data-k="nome" autocomplete="off"></label>
+        <label class="f c5"><span>Motivo da rescisão</span><select data-k="motivo"></select></label>
+        <label class="f c4"><span>CPF</span><input data-k="cpf" inputmode="numeric" maxlength="14" placeholder="000.000.000-00" autocomplete="off"><small class="err" id="cpfErr"></small></label>
+        <label class="f c4"><span>E-mail</span><input data-k="email" type="email" placeholder="nome@exemplo.com" autocomplete="off"><small class="err" id="emErr"></small></label>
+        <div class="f c2"><span>Convênio Médico</span><div class="seg" id="segMed" role="group" aria-label="Convênio Médico"><button type="button" class="s" data-sn="med" data-v="S">Sim</button><button type="button" class="n" data-sn="med" data-v="N">Não</button></div><small class="op">Paraná Clínicas</small></div>
+        <div class="f c2"><span>Convênio Odonto</span><div class="seg" id="segOdo" role="group" aria-label="Convênio Odontológico"><button type="button" class="s" data-sn="odo" data-v="S">Sim</button><button type="button" class="n" data-sn="odo" data-v="N">Não</button></div><small class="op">Dental Uni</small></div>
+        <div class="fixos">
+          <details>
+            <summary>O que fica em branco no PDF</summary>
+            <ul>
+              <li>Opto / Não opto e dependentes – preenchidos pelo colaborador</li>
+              <li>Paraná Clínicas: telefones, motivo do desligamento e contribuição (sim/não, anos e meses)</li>
+              <li>Dental Uni: nº de registro no plano</li>
+              <li>Assinaturas</li>
+            </ul>
+          </details>
+          <button class="b ghost" id="remover" type="button" style="margin-left:auto">Remover da lista</button>
+        </div>
+      </div>
+
+      <div id="aviso"></div>
+      <div class="paginas" id="paginas"></div>
+    </div>
+  </section>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
@@ -285,10 +409,15 @@ const $ = id => document.getElementById(id);
 const EMPRESA = "FRESNOMAQ INDÚSTRIA DE MÁQUINAS SA";
 const CIDADE = "Curitiba";
 const MESES = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
-const MOTIVOS = { "80":"80 – Justa causa", "81":"81 – Sem justa causa (empresa)", "83":"83 – Pedido de demissão", "84":"84 – Morte",
-  "87":"87 – Término de experiência", "88":"88 – Antecipação (empresa)", "89":"89 – Antecipação (funcionário)", "95":"95 – Comum acordo" };
+const MOTIVOS = { "80":"80 – Justa causa", "81":"81 – Sem justa causa (iniciativa da empresa)", "83":"83 – Pedido de demissão", "84":"84 – Morte",
+  "87":"87 – Término do contrato de experiência", "88":"88 – Antecipação (iniciativa da empresa)", "89":"89 – Antecipação (iniciativa do funcionário)", "95":"95 – Comum acordo" };
+const MOT_CURTO = { "80":"Justa causa", "81":"Sem justa causa", "83":"Pedido de demissão", "84":"Morte", "87":"Término experiência", "88":"Antecipação empresa", "89":"Antecipação funcionário", "95":"Comum acordo" };
 /* Direito à continuidade (arts. 30 e 31 da Lei 9.656/98): só 81 e 95 */
 const COM_DIREITO = ["81","95"];
+const DOCS = {
+  saude:  { sigla:"PC", cls:"pc", op:"Paraná Clínicas", nome:"Declaração de continuidade", conv:"Convênio Médico" },
+  odonto: { sigla:"DU", cls:"du", op:"Dental Uni", nome:"Termo de ciência – inativo", conv:"Convênio Odonto" }
+};
 pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
 
 function hoje(){ const d = new Date(); return `${String(d.getDate()).padStart(2,"0")} de ${MESES[d.getMonth()]} de ${d.getFullYear()}`; }
@@ -305,14 +434,14 @@ const emailValido = s => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s);
 const chave = s => (s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toUpperCase().replace(/[^A-Z ]/g," ").replace(/\s+/g," ").trim();
 const limpaNome = s => (s||"").replace(/\s+/g," ").trim();
 
-/* ---------- Lista de colaboradores ---------- */
-let pessoas = [], uid = 0, selId = null;
+/* ---------- Estado ---------- */
+let pessoas = [], uid = 0, selId = null, filtro = "todos";
 const temDireito = p => COM_DIREITO.includes(p.motivo);
+const atual = () => pessoas.find(p => p.id === selId);
 function acharPessoa(nome){
   const k = chave(nome); if (!k) return null;
   let p = pessoas.find(x => chave(x.nome) === k); if (p) return p;
-  /* mesmo primeiro e último nome, para abreviações do meio */
-  const t = k.split(" ");
+  const t = k.split(" ");  /* mesmo primeiro e último nome, para abreviações do meio */
   if (t.length >= 2) p = pessoas.filter(x => { const u = chave(x.nome).split(" "); return u[0] === t[0] && u[u.length-1] === t[t.length-1]; });
   return p && p.length === 1 ? p[0] : null;
 }
@@ -328,15 +457,17 @@ function situacao(p){
   return f.length ? ["pend","Falta " + f.join(", ")] : ["ok","Pronto"];
 }
 const pronto = p => situacao(p)[0] === "ok";
+const docs = p => ({ saude: !!p && p.med === "S", odonto: !!p && p.odo === "S" });
+const novaPessoa = (o = {}) => ({ id: ++uid, nome:"", motivo:"", cpf:"", email:"", med:"", odo:"", ...o });
 
-/* Uma linha colada: células separadas por tab (Excel) ou texto solto */
+/* ---------- Colar do Excel ---------- */
 function lerLinha(linha){
   let t = " " + linha.replace(/\t/g,"  ") + " ", r = {};
   const em = t.match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/);
   if (em){ r.email = em[0].toLowerCase(); t = t.replace(em[0]," "); }
   const cp = t.match(/(?<![\d\/])\d{3}\.?\d{3}\.?\d{3}-?\d{2}(?![\d\/])/);
   if (cp){ r.cpf = mascaraCpf(cp[0]); t = t.replace(cp[0]," "); }
-  t = t.replace(/\b\d{1,2}\/\d{1,2}\/\d{2,4}\b/g," ");               // datas
+  t = t.replace(/\b\d{1,2}\/\d{1,2}\/\d{2,4}\b/g," ");
   const mt = t.match(/(?<!\d)(80|81|83|84|87|88|89|95)(?!\d)\s*(-\s*[A-Za-zÀ-ÿ.]+(?: +[A-Za-zÀ-ÿ.]+)*)?/);
   if (mt){ r.motivo = mt[1]; t = t.replace(mt[0]," "); }
   let nome = "";
@@ -361,28 +492,27 @@ function importarTexto(txt){
     if (!l.trim()) return;
     const r = lerLinha(l);
     if (!r.nome){ ignoradas++; return; }
-    let p = acharPessoa(r.nome);
+    const p = acharPessoa(r.nome);
     if (p){ let mudou = false;
       ["motivo","cpf","email"].forEach(k => { if (r[k] && p[k] !== r[k]){ p[k] = r[k]; mudou = true; } });
       if (mudou) completados++;
-    } else { pessoas.push({ id: ++uid, nome: r.nome, motivo: r.motivo || "", cpf: r.cpf || "", email: r.email || "", med:"", odo:"" }); novos++; }
+    } else { pessoas.push(novaPessoa({ nome: r.nome, motivo: r.motivo || "", cpf: r.cpf || "", email: r.email || "" })); novos++; }
   });
   return { novos, completados, ignoradas };
 }
 $("importar").addEventListener("click", () => {
-  const r = importarTexto($("cola").value);
-  const partes = [];
+  const r = importarTexto($("cola").value), partes = [];
   if (r.novos) partes.push(`${r.novos} incluído(s)`);
   if (r.completados) partes.push(`${r.completados} completado(s)`);
-  $("colaMsg").innerHTML = partes.length ? `<span class="msg-ok">${partes.join(", ")}.</span>` + (r.ignoradas ? ` ${r.ignoradas} linha(s) sem nome ignorada(s).` : "") : "Nenhum nome encontrado no texto colado.";
+  $("colaMsg").innerHTML = partes.length ? `<span class="ok">✓ ${partes.join(", ")}.</span>` + (r.ignoradas ? ` ${r.ignoradas} linha(s) sem nome ignorada(s).` : "")
+    : "Nenhum nome encontrado no texto colado.";
   if (r.novos || r.completados) $("cola").value = "";
-  if (!pessoas.some(p => p.id === selId)) selId = (pessoas.find(pronto) || pessoas.find(temDireito) || {}).id || null;
-  render();
+  if (!atual()) selId = (pessoas.find(temDireito) || pessoas[0] || {}).id || null;
+  tudo();
 });
-/* Ctrl+V direto no campo já traz para a lista */
 $("cola").addEventListener("paste", () => setTimeout(() => $("importar").click(), 0));
 
-/* ---------- Planilha de cadastro (NOME, CPF, E-MAIL) ---------- */
+/* ---------- Planilha de cadastro ---------- */
 $("btnCad").addEventListener("click", () => $("cadFile").click());
 $("cadFile").addEventListener("change", async e => {
   const f = e.target.files[0]; e.target.value = ""; if (!f) return;
@@ -390,6 +520,7 @@ $("cadFile").addEventListener("change", async e => {
   try{
     const wb = XLSX.read(await f.arrayBuffer(), { type:"array" });
     let cruz = 0, achouCab = false;
+    const sn = v => { v = chave(String(v)); return /^(S|SIM|X)$/.test(v) ? "S" : /^(N|NAO)$/.test(v) ? "N" : ""; };
     for (const nomeAba of wb.SheetNames){
       const linhas = XLSX.utils.sheet_to_json(wb.Sheets[nomeAba], { header:1, raw:false, defval:"" });
       for (let h = 0; h < Math.min(linhas.length, 15); h++){
@@ -407,7 +538,6 @@ $("cadFile").addEventListener("change", async e => {
           if (iC >= 0 && !cpfValido(p.cpf) && cpfValido(String(lin[iC]))){ p.cpf = mascaraCpf(String(lin[iC]).padStart(11,"0")); m = true; }
           const em = iE >= 0 ? String(lin[iE]).trim().toLowerCase() : "";
           if (em && !emailValido(p.email) && emailValido(em)){ p.email = em; m = true; }
-          const sn = v => { v = chave(String(v)); return /^(S|SIM|X)$/.test(v) ? "S" : /^(N|NAO)$/.test(v) ? "N" : ""; };
           if (iM >= 0 && !p.med && sn(lin[iM])){ p.med = sn(lin[iM]); m = true; }
           if (iO >= 0 && !p.odo && sn(lin[iO])){ p.odo = sn(lin[iO]); m = true; }
           if (m) cruz++;
@@ -416,68 +546,91 @@ $("cadFile").addEventListener("change", async e => {
       }
     }
     $("cadMsg").innerHTML = !achouCab ? "Não achei as colunas NOME e CPF/E-MAIL nessa planilha."
-      : `<span class="msg-ok">${cruz} colaborador(es) completado(s)</span> com ${esc(f.name)}.`;
-    render();
+      : `<span class="ok">✓ ${cruz} completado(s)</span> com ${esc(f.name)}.`;
+    tudo();
   }catch(err){ console.error(err); $("cadMsg").textContent = "Não consegui ler essa planilha."; }
 });
 
-/* ---------- Tabela ---------- */
-const snHtml = (p, k, off) => `<span class="sn ${!off && !p[k] ? "vazio-sn" : ""}" role="group" aria-label="${k === "med" ? "Convênio Médico" : "Convênio Odontológico"}">`
-  + `<button type="button" class="s" data-sn="${k}" data-v="S" aria-pressed="${p[k]==="S"}" ${off?"disabled":""}>Sim</button>`
-  + `<button type="button" class="n" data-sn="${k}" data-v="N" aria-pressed="${p[k]==="N"}" ${off?"disabled":""}>Não</button></span>`;
+/* ---------- Lista ---------- */
+const visiveis = () => pessoas.filter(p => filtro === "todos" || situacao(p)[0] === filtro);
+function renderLista(){
+  const box = $("itens"), vis = visiveis();
+  $("lstCount").textContent = pessoas.length ? `· ${pessoas.length}` : "";
+  if (!pessoas.length){
+    box.innerHTML = `<div class="vazio"><b>Nenhum colaborador ainda</b>Cole as linhas da planilha de rescisões no campo acima.</div>`; return;
+  }
+  if (!vis.length){ box.innerHTML = `<div class="vazio">Ninguém neste filtro.</div>`; return; }
+  box.innerHTML = vis.map(p => {
+    const [cls, txt] = situacao(p), dir = temDireito(p);
+    const tags = dir ? `<span class="tag ${p.med==="S"?"on":""}" title="Convênio Médico">MÉD ${p.med==="S"?"✓":p.med==="N"?"✗":"?"}</span><span class="tag ${p.odo==="S"?"on":""}" title="Convênio Odonto">ODO ${p.odo==="S"?"✓":p.odo==="N"?"✗":"?"}</span>` : "";
+    return `<button class="item ${p.id===selId?"sel":""} ${cls==="nao"?"off":""}" role="option" aria-selected="${p.id===selId}" data-id="${p.id}">
+      <span class="dot ${cls}"></span>
+      <span style="min-width:0"><span class="nm">${esc(p.nome || "(sem nome)")}</span><span class="sb">${p.motivo ? esc(p.motivo + " · " + MOT_CURTO[p.motivo]) : "sem motivo"} ${tags}</span></span>
+      <span class="chip ${cls}">${txt}</span></button>`;
+  }).join("");
+}
+$("itens").addEventListener("click", e => { const it = e.target.closest(".item"); if (it) selecionar(+it.dataset.id); });
+document.querySelectorAll(".filtro").forEach(b => b.addEventListener("click", () => {
+  filtro = b.dataset.f; document.querySelectorAll(".filtro").forEach(x => x.setAttribute("aria-pressed", x === b)); renderLista();
+}));
 $("massa").addEventListener("click", e => {
   const b = e.target.closest("[data-todos]"); if (!b) return;
-  pessoas.filter(temDireito).forEach(p => p[b.dataset.todos] = b.dataset.v); render();
+  pessoas.filter(temDireito).forEach(p => p[b.dataset.todos] = b.dataset.v); tudo();
 });
-function render(){
-  const tb = $("rows");
-  $("semLinhas").hidden = pessoas.length > 0;
-  tb.innerHTML = pessoas.map(p => {
-    const [cls, txt] = situacao(p), dir = temDireito(p);
-    const cpfBad = p.cpf && !cpfValido(p.cpf), emBad = p.email && !emailValido(p.email);
-    return `<tr data-id="${p.id}" class="${p.id === selId ? "sel" : ""} ${p.motivo && !dir ? "sem" : ""}">
-      <td class="nome"><input data-k="nome" value="${esc(p.nome)}" aria-label="Nome"></td>
-      <td class="mot"><select data-k="motivo" aria-label="Motivo"><option value="">Selecione…</option>${Object.entries(MOTIVOS).map(([k,v]) => `<option value="${k}" ${k===p.motivo?"selected":""}>${v}</option>`).join("")}</select></td>
-      <td class="conv">${snHtml(p, "med", p.motivo && !dir)}</td>
-      <td class="conv">${snHtml(p, "odo", p.motivo && !dir)}</td>
-      <td class="cpf"><input data-k="cpf" inputmode="numeric" maxlength="14" class="${cpfBad?"bad":""}" value="${esc(p.cpf)}" placeholder="000.000.000-00" aria-label="CPF" ${p.motivo && !dir ? "disabled" : ""}></td>
-      <td class="em"><input data-k="email" type="email" class="${emBad?"bad":""}" value="${esc(p.email)}" placeholder="nome@exemplo.com" aria-label="E-mail" ${p.motivo && !dir ? "disabled" : ""}></td>
-      <td class="st"><span class="chip ${cls}">${txt}</span></td>
-      <td><button class="x" data-del="${p.id}" title="Remover" aria-label="Remover">×</button></td></tr>`;
-  }).join("");
-  const ok = pessoas.filter(pronto).length, pend = pessoas.filter(p => situacao(p)[0] === "pend").length, nao = pessoas.filter(p => p.motivo && !temDireito(p)).length; const semc = pessoas.filter(p => situacao(p)[1] === "Sem convênio").length;
-  $("resumo").innerHTML = pessoas.length ? `<span class="chip">${pessoas.length} na lista</span><span class="chip ok">${ok} pronto(s)</span>${pend?`<span class="chip pend">${pend} pendente(s)</span>`:""}${nao?`<span class="chip nao">${nao} sem direito</span>`:""}${semc?`<span class="chip nao">${semc} sem convênio</span>`:""}` : "";
-  $("massa").hidden = !pessoas.some(temDireito);
+$("addLinha").addEventListener("click", () => { const p = novaPessoa(); pessoas.push(p); selId = p.id; filtro = "todos";
+  document.querySelectorAll(".filtro").forEach(x => x.setAttribute("aria-pressed", x.dataset.f === "todos")); tudo(); document.querySelector('#form [data-k="nome"]').focus(); });
+$("limpar").addEventListener("click", () => { if (pessoas.length && !confirm("Limpar a lista de colaboradores?")) return; pessoas = []; selId = null; tudo(); });
+
+/* ---------- Resumo ---------- */
+function renderResumo(){
+  const ok = pessoas.filter(pronto).length, pend = pessoas.filter(p => situacao(p)[0] === "pend").length, nao = pessoas.filter(p => situacao(p)[0] === "nao").length;
+  $("kTot").textContent = pessoas.length; $("kOk").textContent = ok; $("kPend").textContent = pend; $("kNao").textContent = nao;
   $("baixarZip").disabled = !ok;
-  $("baixarZip").textContent = ok > 1 ? `Baixar todos (ZIP, ${ok} PDFs)` : "Baixar todos (ZIP)";
-  const sel = pessoas.find(p => p.id === selId);
-  $("baixarUm").disabled = !(sel && pronto(sel));
-  atualizarNav();
-  agendarPrevia();
+  $("zipTxt").textContent = ok ? `Baixar ${ok} PDF${ok>1?"s":""} (ZIP)` : "Baixar todos (ZIP)";
+  $("massa").hidden = !pessoas.some(temDireito);
 }
-/* ---------- Navegação entre colaboradores ---------- */
-function atualizarNav(){
-  const bar = $("navbar"), i = pessoas.findIndex(p => p.id === selId);
-  bar.hidden = !pessoas.length;
-  if (!pessoas.length) return;
-  const p = pessoas[i], [cls, txt] = p ? situacao(p) : ["",""];
-  $("navNome").textContent = p ? (p.nome || "(sem nome)") : "Nenhum colaborador selecionado";
-  $("navPos").innerHTML = p ? `${i+1} de ${pessoas.length}<span class="chip ${cls}">${txt}</span>` : `${pessoas.length} na lista`;
-  $("antes").disabled = i <= 0;
-  $("depois").disabled = i >= pessoas.length - 1;
+
+/* ---------- Detalhe do selecionado ---------- */
+$("form").querySelector('[data-k="motivo"]').innerHTML = `<option value="">Selecione…</option>` + Object.entries(MOTIVOS).map(([k,v]) => `<option value="${k}">${v}</option>`).join("");
+function renderForm(){
+  const p = atual();
+  $("form").hidden = $("detCab").hidden = !p;
+  if (!p) return;
+  const f = $("form");
+  f.querySelectorAll("[data-k]").forEach(el => { if (document.activeElement !== el) el.value = p[el.dataset.k] || ""; });
+  const off = p.motivo && !temDireito(p);
+  f.querySelectorAll('[data-k="cpf"],[data-k="email"]').forEach(el => el.disabled = !!off);
+  [["med","segMed"],["odo","segOdo"]].forEach(([k,id]) => {
+    const s = $(id); s.classList.toggle("falta", !off && !p[k]);
+    s.querySelectorAll("button").forEach(b => { b.setAttribute("aria-pressed", p[k] === b.dataset.v); b.disabled = !!off; });
+  });
+  marcarCampos(p);
 }
-function irPara(delta){
-  let i = pessoas.findIndex(p => p.id === selId);
-  i = i < 0 ? 0 : Math.min(pessoas.length - 1, Math.max(0, i + delta));
-  if (!pessoas[i]) return;
-  selId = pessoas[i].id;
-  document.querySelectorAll("#rows tr").forEach(r => r.classList.toggle("sel", +r.dataset.id === selId));
-  const sel = pessoas[i]; $("baixarUm").disabled = !pronto(sel);
-  const tr = document.querySelector(`#rows tr[data-id="${selId}"]`); if (tr) tr.scrollIntoView({ block:"nearest" });
-  atualizarNav(); agendarPrevia();
-  /* se estava lendo a prévia mais abaixo, volta para a 1ª página do próximo colaborador */
-  const topo = $("previa").getBoundingClientRect().top + window.scrollY - 80;
+function marcarCampos(p){
+  const f = $("form"), c = f.querySelector('[data-k="cpf"]'), e = f.querySelector('[data-k="email"]');
+  const cBad = p.cpf.length === 14 && !cpfValido(p.cpf), eBad = !!p.email && !emailValido(p.email) && document.activeElement !== e;
+  c.classList.toggle("bad", cBad); $("cpfErr").textContent = cBad ? "CPF inválido" : "";
+  e.classList.toggle("bad", eBad); $("emErr").textContent = eBad ? "E-mail incompleto" : "";
+}
+function renderNav(){
+  const p = atual(); if (!p) return;
+  const lista = visiveis().some(x => x.id === p.id) ? visiveis() : pessoas, i = lista.findIndex(x => x.id === p.id), [cls, txt] = situacao(p);
+  $("navNome").textContent = p.nome || "(sem nome)";
+  $("navPos").textContent = `${i+1} de ${lista.length}`;
+  $("navSt").innerHTML = `<span class="chip ${cls}">${txt}</span>`;
+  $("antes").disabled = i <= 0; $("depois").disabled = i >= lista.length - 1;
+  $("baixarUm").disabled = !pronto(p);
+}
+function selecionar(id){
+  selId = id; renderLista(); renderForm(); renderNav(); agendarPrevia();
+  const it = document.querySelector(`#itens .item[data-id="${id}"]`); if (it) it.scrollIntoView({ block:"nearest" });
+  const topo = $("det").getBoundingClientRect().top + window.scrollY - 12;
   if (window.scrollY > topo) window.scrollTo({ top: topo });
+}
+function irPara(d){
+  const p = atual(), lista = p && visiveis().some(x => x.id === p.id) ? visiveis() : pessoas;
+  let i = lista.findIndex(x => x.id === selId); i = Math.min(lista.length - 1, Math.max(0, i + d));
+  if (lista[i]) selecionar(lista[i].id);
 }
 $("antes").addEventListener("click", () => irPara(-1));
 $("depois").addEventListener("click", () => irPara(1));
@@ -486,36 +639,26 @@ document.addEventListener("keydown", e => {
   if (e.key === "ArrowRight" || e.key === "PageDown"){ e.preventDefault(); irPara(1); }
   else if (e.key === "ArrowLeft" || e.key === "PageUp"){ e.preventDefault(); irPara(-1); }
 });
-$("rows").addEventListener("click", e => {
-  const sn = e.target.closest("[data-sn]");
-  if (sn){ const p = pessoas.find(x => x.id === +sn.closest("tr").dataset.id);
-    if (p){ p[sn.dataset.sn] = sn.dataset.v; selId = p.id; render(); } return; }
-  const del = e.target.closest("[data-del]");
-  if (del){ pessoas = pessoas.filter(p => p.id !== +del.dataset.del); if (selId === +del.dataset.del) selId = null; render(); return; }
-  const tr = e.target.closest("tr[data-id]"); if (!tr || +tr.dataset.id === selId) return;
-  selId = +tr.dataset.id;
-  document.querySelectorAll("#rows tr").forEach(r => r.classList.toggle("sel", +r.dataset.id === selId));
-  const sel = pessoas.find(p => p.id === selId); $("baixarUm").disabled = !(sel && pronto(sel));
-  atualizarNav(); agendarPrevia();
-});
-$("rows").addEventListener("input", e => {
-  const k = e.target.dataset.k, tr = e.target.closest("tr"); if (!k || !tr) return;
-  const p = pessoas.find(x => x.id === +tr.dataset.id); if (!p) return;
+let eTimer = null;
+$("form").addEventListener("input", e => {
+  const k = e.target.dataset.k, p = atual(); if (!k || !p) return;
   if (k === "cpf") e.target.value = mascaraCpf(e.target.value);
   p[k] = k === "email" ? e.target.value.trim().toLowerCase() : k === "nome" ? e.target.value.toUpperCase() : e.target.value;
-  selId = p.id;
-  /* atualiza só a situação e o resumo, sem redesenhar o campo em edição */
-  if (k === "motivo") { render(); return; }
-  const [cls, txt] = situacao(p); tr.querySelector(".st").innerHTML = `<span class="chip ${cls}">${txt}</span>`; atualizarNav();
-  if (k === "cpf") e.target.classList.toggle("bad", !!p.cpf && p.cpf.length === 14 && !cpfValido(p.cpf));
-  if (k === "email") e.target.classList.toggle("bad", !!p.email && !emailValido(p.email));
-  clearTimeout(rTimer); rTimer = setTimeout(() => { const a = document.activeElement, pos = a && a.selectionStart, dk = a && a.dataset.k;
-    render(); if (dk){ const el = document.querySelector(`#rows tr[data-id="${p.id}"] [data-k="${dk}"]`); if (el){ el.focus(); try{ el.setSelectionRange(pos,pos); }catch(_){} } } }, 700);
+  if (k === "motivo"){ tudo(); return; }
+  marcarCampos(p); renderLista(); renderResumo(); renderNav();
+  clearTimeout(eTimer); eTimer = setTimeout(agendarPrevia, 400);
 });
-let rTimer = null;
-$("addLinha").addEventListener("click", () => { pessoas.push({ id: ++uid, nome:"", motivo:"", cpf:"", email:"", med:"", odo:"" }); selId = uid; render();
-  const el = document.querySelector(`#rows tr[data-id="${uid}"] [data-k="nome"]`); if (el) el.focus(); });
-$("limpar").addEventListener("click", () => { if (pessoas.length && !confirm("Limpar a lista de colaboradores?")) return; pessoas = []; selId = null; render(); });
+$("form").addEventListener("focusout", () => { const p = atual(); if (p) marcarCampos(p); });
+$("form").addEventListener("click", e => {
+  const b = e.target.closest("[data-sn]"), p = atual(); if (!b || !p) return;
+  p[b.dataset.sn] = b.dataset.v; tudo();
+});
+$("remover").addEventListener("click", () => {
+  const p = atual(); if (!p) return;
+  const i = pessoas.indexOf(p); pessoas.splice(i, 1);
+  selId = (pessoas[i] || pessoas[i-1] || {}).id || null; tudo();
+});
+function tudo(){ renderResumo(); renderLista(); renderForm(); renderNav(); agendarPrevia(); }
 
 /* ---------- Escrita sobre o modelo ---------- */
 const cache = {};
@@ -563,8 +706,6 @@ async function termoOdonto(d){
   escrever(p2, f, d.email, { center:416.8, base:691, maxW:205, size:10.5 });
   return doc;
 }
-/* termos de cada colaborador conforme Médico / Odonto = Sim */
-const docs = p => ({ saude: !!p && p.med === "S", odonto: !!p && p.odo === "S" });
 async function pdfPessoa(p){
   const o = docs(p), out = await PDFLib.PDFDocument.create();
   for (const src of [o.saude && await termoSaude(p), o.odonto && await termoOdonto(p)].filter(Boolean))
@@ -573,39 +714,51 @@ async function pdfPessoa(p){
   return out.save();
 }
 
-/* ---------- Prévia do selecionado ---------- */
+/* ---------- Documentos puxados + prévia ---------- */
+function chipsDocs(p, paginas){
+  const o = docs(p), box = $("docsPuxados");
+  if (p.motivo && !temDireito(p)){ box.innerHTML = `<span class="nada">Nenhum documento: rescisão sem direito à continuidade.</span>`; return; }
+  if (!p.med || !p.odo){ box.innerHTML = `<span class="nada">Marque <b>Convênio Médico</b> e <b>Convênio Odonto</b> para puxar os documentos.</span>`; return; }
+  box.innerHTML = `<span class="eyebrow" style="margin-right:4px">Documentos</span>` + Object.entries(DOCS).map(([k, d]) => o[k]
+    ? `<button class="doc" type="button" data-ir="${k}" title="Ir para o documento"><i class="${d.cls}">${d.sigla}</i><span><b>${d.op}</b> <small>· ${d.nome}${paginas && paginas[k] ? ` · ${paginas[k]} pág.` : ""}</small></span></button>`
+    : `<span class="doc off" title="${d.conv} = Não"><i class="${d.cls}" style="opacity:.5">${d.sigla}</i><span><b>${d.op}</b> <small>· não gera (${d.conv} = Não)</small></span></span>`).join("");
+}
+$("docsPuxados").addEventListener("click", e => { const b = e.target.closest("[data-ir]"); if (b){ const h = $("ancora-" + b.dataset.ir); if (h) h.scrollIntoView({ behavior:"smooth", block:"start" }); } });
+
 let fila = 0, pTimer = null;
-function agendarPrevia(){ clearTimeout(pTimer); pTimer = setTimeout(previa, 250); }
+function agendarPrevia(){ clearTimeout(pTimer); pTimer = setTimeout(previa, 200); }
 async function previa(){
-  const id = ++fila, box = $("previa");
+  const id = ++fila, box = $("paginas"), aviso = $("aviso"), p = atual();
   $("dataTxt").textContent = localData();
-  const p = pessoas.find(x => x.id === selId), o = docs(p);
-  if (!p){ box.innerHTML = pessoas.length ? '<p class="vazio">Clique num colaborador para ver a prévia.</p>' : ""; return; }
+  if (!p){ box.innerHTML = ""; aviso.innerHTML = pessoas.length ? `<div class="card sem"><b>Escolha um colaborador</b>Clique num nome da lista para ver e conferir os termos.</div>` : ""; return; }
+  chipsDocs(p);
+  const o = docs(p);
   if (p.motivo && !temDireito(p)){
-    box.innerHTML = `<div class="sem-direito"><b>Sem direito à continuidade no plano</b>A rescisão <b style="display:inline;font-size:inherit">${esc(MOTIVOS[p.motivo])}</b> de ${esc(p.nome)} não dá direito a manter o plano de saúde nem o odontológico. Só têm direito as rescisões 81 e 95.</div>`;
-    return;
+    box.innerHTML = ""; aviso.innerHTML = `<div class="card sem nao"><b>Sem direito à continuidade no plano</b>A rescisão ${esc(MOTIVOS[p.motivo])} não dá direito a manter o plano de saúde nem o odontológico. Só têm direito as rescisões 81 e 95.</div>`; return;
   }
-  if (!p.med || !p.odo){ box.innerHTML = `<p class="vazio">Marque <b>Médico</b> e <b>Odonto</b> (Sim ou Não) de ${esc(p.nome || "este colaborador")} na tabela para ver os termos.</p>`; return; }
-  if (!o.saude && !o.odonto){ box.innerHTML = `<div class="sem-direito"><b>Sem convênio</b>${esc(p.nome)} não tem convênio médico nem odontológico marcado como Sim, então não há termo a gerar.</div>`; return; }
+  if (!p.med || !p.odo){ box.innerHTML = ""; aviso.innerHTML = `<div class="card sem"><b>Marque os convênios</b>Diga se ${esc(p.nome || "o colaborador")} tem Convênio Médico e Convênio Odonto (Sim ou Não) para puxar os termos.</div>`; return; }
+  if (!o.saude && !o.odonto){ box.innerHTML = ""; aviso.innerHTML = `<div class="card sem nao"><b>Sem convênio</b>Nenhum convênio marcado como Sim, então não há termo a gerar.</div>`; return; }
+  aviso.innerHTML = "";
   try{
     const blocos = [];
-    if (o.saude) blocos.push(["Plano de saúde · Paraná Clínicas · " + p.nome, await (await termoSaude(p)).save()]);
-    if (o.odonto) blocos.push(["Plano odontológico · Dental Uni · " + p.nome, await (await termoOdonto(p)).save()]);
-    const frag = document.createDocumentFragment();
-    for (const [titulo, bytes] of blocos){
-      const h = document.createElement("h3"); h.textContent = titulo; frag.appendChild(h);
-      const pdf = await pdfjsLib.getDocument({ data: bytes }).promise;
+    if (o.saude) blocos.push(["saude", await (await termoSaude(p)).save()]);
+    if (o.odonto) blocos.push(["odonto", await (await termoOdonto(p)).save()]);
+    const frag = document.createDocumentFragment(), pags = {};
+    for (const [k, bytes] of blocos){
+      const h = document.createElement("h3"); h.id = "ancora-" + k; h.textContent = `${DOCS[k].op} · ${DOCS[k].nome}`; frag.appendChild(h);
+      const pdf = await pdfjsLib.getDocument({ data: bytes }).promise; pags[k] = pdf.numPages;
       for (let i = 1; i <= pdf.numPages; i++){
         const pg = await pdf.getPage(i), vp = pg.getViewport({ scale: 1.6 });
         const c = document.createElement("canvas"); c.width = vp.width; c.height = vp.height;
+        c.setAttribute("aria-label", `${DOCS[k].op}, página ${i} de ${pdf.numPages}`);
         await pg.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise;
         if (id !== fila) return;
         frag.appendChild(c);
       }
     }
     if (id !== fila) return;
-    box.replaceChildren(frag);
-  }catch(e){ console.error(e); box.innerHTML = '<p class="vazio">Não foi possível montar a prévia. Verifique a conexão com a internet e recarregue a página.</p>'; }
+    box.replaceChildren(frag); chipsDocs(p, pags);
+  }catch(e){ console.error(e); box.innerHTML = ""; aviso.innerHTML = `<div class="card sem nao"><b>Não foi possível montar a prévia</b>Verifique a conexão com a internet e recarregue a página.</div>`; }
 }
 
 /* ---------- Downloads ---------- */
@@ -615,31 +768,27 @@ function baixarBlob(blob, nome){
   setTimeout(() => URL.revokeObjectURL(url), 4000);
 }
 const nomeArq = p => `Termos de continuidade do plano - ${chave(p.nome)}.pdf`;
-function conferirDocs(){ $("err").textContent = ""; return true; }
 $("baixarUm").addEventListener("click", async () => {
-  const p = pessoas.find(x => x.id === selId);
-  if (!p || !pronto(p)){ $("err").textContent = "Selecione um colaborador pronto na lista."; return; }
-  if (!conferirDocs()) return;
+  const p = atual(); if (!p || !pronto(p)) return;
   baixarBlob(new Blob([await pdfPessoa(p)], { type:"application/pdf" }), nomeArq(p));
 });
 $("baixarZip").addEventListener("click", async () => {
-  if (!conferirDocs()) return;
-  const lista = pessoas.filter(pronto);
-  if (!lista.length){ $("err").textContent = "Nenhum colaborador pronto na lista."; return; }
+  $("err").textContent = "";
+  const lista = pessoas.filter(pronto); if (!lista.length) return;
   const pend = pessoas.filter(p => situacao(p)[0] === "pend");
   if (pend.length && !confirm(`${pend.length} colaborador(es) com pendência fica(m) de fora:\n\n${pend.map(p => "• " + (p.nome || "(sem nome)") + " – " + situacao(p)[1]).join("\n")}\n\nBaixar os ${lista.length} prontos mesmo assim?`)) return;
   if (typeof JSZip === "undefined"){ $("err").textContent = "Não foi possível montar o ZIP agora. Verifique a conexão e recarregue."; return; }
-  const b = $("baixarZip"), txt = b.textContent; b.disabled = true;
+  const b = $("baixarZip"), t = $("zipTxt"), txt = t.textContent; b.disabled = true;
   try{
     const zip = new JSZip();
-    for (let i = 0; i < lista.length; i++){ b.textContent = `Gerando ${i+1} de ${lista.length}…`; zip.file(nomeArq(lista[i]), await pdfPessoa(lista[i])); }
+    for (let i = 0; i < lista.length; i++){ t.textContent = `Gerando ${i+1} de ${lista.length}…`; zip.file(nomeArq(lista[i]), await pdfPessoa(lista[i])); }
     const d = new Date(), dt = `${String(d.getDate()).padStart(2,"0")}-${String(d.getMonth()+1).padStart(2,"0")}-${d.getFullYear()}`;
     baixarBlob(await zip.generateAsync({ type:"blob" }), `Termos de continuidade do plano - ${dt}.zip`);
-  } finally { b.disabled = false; b.textContent = txt; }
+  } finally { b.disabled = false; t.textContent = txt; }
 });
 
 $("dataTxt").textContent = localData();
-render();
+tudo();
 })();
 </script>
 </body>
