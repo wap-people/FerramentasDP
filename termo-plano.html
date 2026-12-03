@@ -279,6 +279,15 @@ html.embed .ws{min-height:100vh}
 .paginas canvas{display:block;width:min(210mm,100%);height:auto;background:#fff;border-radius:3px;box-shadow:0 1px 3px rgba(0,0,0,.12),0 10px 30px rgba(0,0,0,.10)}
 
 .erro{color:var(--no);font-size:13px;font-weight:600}
+.erro:empty{display:none}
+.sinal{display:flex;gap:14px;align-items:flex-start;padding:14px 18px;border-color:color-mix(in srgb,#d14b4b 40%,var(--line));background:linear-gradient(0deg,var(--no-soft),var(--no-soft)),var(--panel)}
+.sinal[hidden]{display:none}
+.sinal-ic{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--no);color:#fff;font-weight:800}
+.sinal-tx{display:flex;flex-direction:column;gap:2px;font-size:13px;color:var(--muted);min-width:0}
+.sinal-tx b{color:var(--no);font-size:14.5px}
+.sinal-tx ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.sinal-tx li{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:4px 10px;color:var(--ink);font-size:12.5px}
+.sinal-tx li small{color:var(--muted);margin-left:6px}
 
 @media (max-width:1100px){
   .trab{grid-template-columns:minmax(0,1fr)}
@@ -318,7 +327,7 @@ html.embed .ws{min-height:100vh}
       <div class="card kpi"><b id="kTot">0</b><span>na lista</span></div>
       <div class="card kpi ok"><b id="kOk">0</b><span>prontos</span></div>
       <div class="card kpi pend"><b id="kPend">0</b><span>pendentes</span></div>
-      <div class="card kpi nao"><b id="kNao">0</b><span>sem direito ou convênio</span></div>
+      <div class="card kpi nao"><b id="kNao">0</b><span>sem direito · não puxados</span></div>
     </div>
     <div class="card meta">
       <div><span class="eyebrow">Empresa</span><b>FRESNOMAQ INDÚSTRIA DE MÁQUINAS SA</b></div>
@@ -329,6 +338,11 @@ html.embed .ws{min-height:100vh}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
         <span id="zipTxt">Baixar todos (ZIP)</span></button>
     </div>
+  </section>
+  <section class="card sinal" id="sinal" hidden aria-live="polite">
+    <div class="sinal-ic" aria-hidden="true">!</div>
+    <div class="sinal-tx"><b id="sinalTit"></b><span>Rescisão sem direito à continuidade no plano (só 81 e 95 têm). Não entram na lista e não geram termo.</span>
+      <ul id="sinalLista"></ul></div>
   </section>
   <div class="erro" id="err" role="alert"></div>
 
@@ -341,7 +355,7 @@ html.embed .ws{min-height:100vh}
           <button class="filtro" data-f="todos" aria-pressed="true">Todos</button>
           <button class="filtro" data-f="ok" aria-pressed="false">Prontos</button>
           <button class="filtro" data-f="pend" aria-pressed="false">Pendentes</button>
-          <button class="filtro" data-f="nao" aria-pressed="false">Sem direito</button>
+          <button class="filtro" data-f="nao" aria-pressed="false">Não geram</button>
         </div>
         <div class="todos" id="massa" hidden>Para todos com direito:
           <span class="grp"><b>Médico</b><span class="seg mini"><button type="button" class="s" data-todos="med" data-v="S">Sim</button><button type="button" class="n" data-todos="med" data-v="N">Não</button></span></span>
@@ -436,6 +450,8 @@ const limpaNome = s => (s||"").replace(/\s+/g," ").trim();
 
 /* ---------- Estado ---------- */
 let pessoas = [], uid = 0, selId = null, filtro = "todos";
+/* rescisões sem direito: não entram na lista, só são sinalizadas */
+let semDireito = [];
 const temDireito = p => COM_DIREITO.includes(p.motivo);
 const atual = () => pessoas.find(p => p.id === selId);
 function acharPessoa(nome){
@@ -487,26 +503,35 @@ function lerLinha(linha){
   return r;
 }
 function importarTexto(txt){
-  let novos = 0, completados = 0, ignoradas = 0;
+  let novos = 0, completados = 0, ignoradas = 0, sinalizados = 0;
   txt.split(/\r?\n/).forEach(l => {
     if (!l.trim()) return;
     const r = lerLinha(l);
     if (!r.nome){ ignoradas++; return; }
+    const k = chave(r.nome), sd = semDireito.find(x => chave(x.nome) === k);
+    if (r.motivo && !COM_DIREITO.includes(r.motivo)){
+      const ja = acharPessoa(r.nome); if (ja) pessoas.splice(pessoas.indexOf(ja), 1);
+      if (sd) sd.motivo = r.motivo; else { semDireito.push({ nome: r.nome, motivo: r.motivo }); sinalizados++; }
+      return;
+    }
+    if (sd && !r.motivo) return;                       /* complemento (CPF/e-mail) de quem não tem direito: ignora */
+    if (sd) semDireito.splice(semDireito.indexOf(sd), 1); /* veio de novo com 81/95: passa a ter direito */
     const p = acharPessoa(r.nome);
     if (p){ let mudou = false;
       ["motivo","cpf","email"].forEach(k => { if (r[k] && p[k] !== r[k]){ p[k] = r[k]; mudou = true; } });
       if (mudou) completados++;
     } else { pessoas.push(novaPessoa({ nome: r.nome, motivo: r.motivo || "", cpf: r.cpf || "", email: r.email || "" })); novos++; }
   });
-  return { novos, completados, ignoradas };
+  return { novos, completados, ignoradas, sinalizados };
 }
 $("importar").addEventListener("click", () => {
   const r = importarTexto($("cola").value), partes = [];
   if (r.novos) partes.push(`${r.novos} incluído(s)`);
   if (r.completados) partes.push(`${r.completados} completado(s)`);
-  $("colaMsg").innerHTML = partes.length ? `<span class="ok">✓ ${partes.join(", ")}.</span>` + (r.ignoradas ? ` ${r.ignoradas} linha(s) sem nome ignorada(s).` : "")
-    : "Nenhum nome encontrado no texto colado.";
-  if (r.novos || r.completados) $("cola").value = "";
+  const sinal = r.sinalizados ? ` <span style="color:var(--no);font-weight:650">${r.sinalizados} sem direito, não puxado(s).</span>` : "";
+  $("colaMsg").innerHTML = (partes.length ? `<span class="ok">✓ ${partes.join(", ")}.</span>` : r.sinalizados ? "" : "Nenhum nome encontrado no texto colado.")
+    + sinal + (r.ignoradas ? ` ${r.ignoradas} linha(s) sem nome ignorada(s).` : "");
+  if (r.novos || r.completados || r.sinalizados) $("cola").value = "";
   if (!atual()) selId = (pessoas.find(temDireito) || pessoas[0] || {}).id || null;
   tudo();
 });
@@ -579,12 +604,15 @@ $("massa").addEventListener("click", e => {
 });
 $("addLinha").addEventListener("click", () => { const p = novaPessoa(); pessoas.push(p); selId = p.id; filtro = "todos";
   document.querySelectorAll(".filtro").forEach(x => x.setAttribute("aria-pressed", x.dataset.f === "todos")); tudo(); document.querySelector('#form [data-k="nome"]').focus(); });
-$("limpar").addEventListener("click", () => { if (pessoas.length && !confirm("Limpar a lista de colaboradores?")) return; pessoas = []; selId = null; tudo(); });
+$("limpar").addEventListener("click", () => { if ((pessoas.length || semDireito.length) && !confirm("Limpar a lista de colaboradores?")) return; pessoas = []; semDireito = []; selId = null; tudo(); });
 
 /* ---------- Resumo ---------- */
 function renderResumo(){
-  const ok = pessoas.filter(pronto).length, pend = pessoas.filter(p => situacao(p)[0] === "pend").length, nao = pessoas.filter(p => situacao(p)[0] === "nao").length;
-  $("kTot").textContent = pessoas.length; $("kOk").textContent = ok; $("kPend").textContent = pend; $("kNao").textContent = nao;
+  const ok = pessoas.filter(pronto).length, pend = pessoas.filter(p => situacao(p)[0] === "pend").length;
+  $("kTot").textContent = pessoas.length; $("kOk").textContent = ok; $("kPend").textContent = pend; $("kNao").textContent = semDireito.length;
+  $("sinal").hidden = !semDireito.length;
+  $("sinalTit").textContent = `${semDireito.length} colaborador${semDireito.length>1?"es":""} sem direito – não puxado${semDireito.length>1?"s":""}`;
+  $("sinalLista").innerHTML = semDireito.map(x => `<li>${esc(x.nome)}<small>${esc(x.motivo + " · " + MOT_CURTO[x.motivo])}</small></li>`).join("");
   $("baixarZip").disabled = !ok;
   $("zipTxt").textContent = ok ? `Baixar ${ok} PDF${ok>1?"s":""} (ZIP)` : "Baixar todos (ZIP)";
   $("massa").hidden = !pessoas.some(temDireito);
