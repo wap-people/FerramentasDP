@@ -532,7 +532,7 @@ body{font-family:"Segoe UI",Roboto,system-ui,-apple-system,"Helvetica Neue",Aria
   <!-- 4. GERAR -->
   <section class="block" id="sec4">
     <h2><span class="num">4</span> PDF único por colaborador</h2>
-    <p class="hint">Cada PDF sai como <b>HOMOLOGAÇÃO - NOME DO COLABORADOR.pdf</b>, na ordem: TRCT, comprovante de pagamento, espelho de ponto, extrato FGTS, GFD, seguro-desemprego e registro do funcionário.</p>
+    <p class="hint">Cada PDF sai como <b>Desligamento_NOME DO COLABORADOR.pdf</b>, na ordem: TRCT, comprovante de pagamento, espelho de ponto, extrato FGTS, GFD, seguro-desemprego e registro do funcionário.</p>
     <div class="card">
       <label class="chk" style="margin-bottom:14px"><input autocomplete="off" type="checkbox" id="incExtra"><span>Incluir documentos não exigidos pelo motivo<small>Por padrão, um extrato FGTS enviado para um pedido de demissão, por exemplo, fica de fora do PDF</small></span></label>
       <div class="gen">
@@ -1703,7 +1703,7 @@ function renderChecks() {
     return `<article class="person ${cls}">
       <header><h3>${esc(p.name)} ${chip}</h3><div class="mot">${p.motivo ? esc(motLabel(p.motivo)) : "Escolha o motivo na etapa 1 para conferir os documentos"}${p.auto && p.motivoSug === p.motivo && p.motivo ? " · sugerido pelo TRCT, confirme" : ""}</div></header>
       <ul class="doclist">${items}${extra}</ul>
-      <footer><small>HOMOLOGAÇÃO - ${esc(p.name)}.pdf</small><button class="btn" data-gen="${p.id}" ${c.total ? "" : "disabled"}>Baixar PDF</button></footer>
+      <footer><small>Desligamento_${esc(p.name)}.pdf</small><button class="btn" data-gen="${p.id}" ${c.total ? "" : "disabled"}>Baixar PDF</button></footer>
     </article>`;
   }).join("");
   $("summary").innerHTML =
@@ -1800,7 +1800,7 @@ async function appendUnit(doc, u, o, failed, cache) {
 async function buildPersonPdf(p, o, failed) {
   const incExtra = $("incExtra").checked, cache = new Map();
   const doc = await PDFLib.PDFDocument.create();
-  doc.setTitle(`HOMOLOGAÇÃO - ${p.name}`);
+  doc.setTitle(`Desligamento_${p.name}`);
   const c = checkOf(p);
   for (const r of c.rows) {
     if (r.state === "extra" && !incExtra) continue;
@@ -1810,7 +1810,7 @@ async function buildPersonPdf(p, o, failed) {
   if (!doc.getPageCount()) return null;
   return new Blob([await doc.save()], { type:"application/pdf" });
 }
-const pdfName = p => `HOMOLOGAÇÃO - ${safeFile(p.name)}.pdf`;
+const pdfName = p => `Desligamento_${safeFile(p.name)}.pdf`;
 async function genOne(p, btn) {
   btn.disabled = true;
   const failed = [];
@@ -1840,7 +1840,7 @@ async function genZip() {
     zip.file("CONFERENCIA - PENDENCIAS.txt", pendText());
     const blob = await zip.generateAsync({ type:"blob" }, m => setStatus(`Compactando… ${Math.round(m.percent)}%`));
     const d = new Date();
-    const r = await saveFile(`HOMOLOGAÇÕES ${String(d.getDate()).padStart(2,"0")}-${String(d.getMonth()+1).padStart(2,"0")}-${d.getFullYear()}.zip`, blob);
+    const r = await saveFile(`Desligamentos_${String(d.getDate()).padStart(2,"0")}-${String(d.getMonth()+1).padStart(2,"0")}-${d.getFullYear()}.zip`, blob);
     const pend = list.filter(p => checkOf(p).miss.length).length;
     setStatus(r === "declined" ? "Download cancelado." :
       `ZIP com ${list.length} PDF(s) e o relatório de pendências.` + (pend ? ` ${pend} colaborador(es) com documento faltando.` : "") +
