@@ -244,6 +244,29 @@ html.embed .ws{min-height:100vh}
 .amilbox{grid-column:span 12;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px 16px;padding:14px;border:1px solid color-mix(in srgb,#4b2ef2 35%,var(--line));border-radius:12px;background:color-mix(in srgb,#4b2ef2 5%,transparent)}
 .amilbox[hidden]{display:none}.amilbox .eyebrow{grid-column:span 12;color:#4b2ef2}
 .tempo{display:flex;gap:8px}.tempo label{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);font-weight:600}.tempo input{width:44px!important;padding:9px 6px!important}
+.beneficios{grid-column:span 12;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel)}
+.ben-cab{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding:11px 16px;border-bottom:1px solid var(--line);background:var(--field)}
+.ben-cab b{font-size:14px}.ben-cab small{font-size:12.5px;color:var(--muted)}
+.ben-linha{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;align-items:center;padding:14px 16px}
+.ben-linha+.ben-linha{border-top:1px dashed var(--line)}
+.ben-tit{font-size:11.5px;font-weight:750;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.ben-opcoes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) 170px;gap:10px;border-radius:14px}
+.ws .ben{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:12px;min-height:60px;padding:11px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--panel);cursor:pointer;transition:border-color .15s,background .15s,box-shadow .15s}
+.ws .ben.nenhum{grid-column:3;--c:#7c8682}
+.ws .ben:hover{border-color:color-mix(in srgb,var(--c) 60%,var(--line))}
+.ws .ben:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ben i{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--c);color:#fff;font-style:normal;font-weight:800;font-size:12px;letter-spacing:.02em}
+.ben span{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.ben b{font-size:14px;font-weight:650;line-height:1.25}
+.ben small{font-size:12px;color:var(--muted);line-height:1.3}
+.ben.nenhum b{font-weight:600;color:var(--muted)}
+.ben em{flex:none;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--line);box-sizing:border-box}
+.ws .ben[aria-pressed="true"]{border-color:var(--c);background:color-mix(in srgb,var(--c) 7%,var(--panel));box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 14%,transparent)}
+.ben[aria-pressed="true"] em{border-color:var(--c);background:var(--c) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/12px no-repeat}
+.ben.nenhum[aria-pressed="true"] b{color:var(--ink)}
+.ws .ben:disabled{opacity:.45;cursor:not-allowed}
+.ben-opcoes.falta .ben{border-style:dashed;border-color:color-mix(in srgb,#e3a21a 70%,var(--line))}
+@media (max-width:720px){ .ben-linha{grid-template-columns:1fr;gap:8px} .ben-opcoes{grid-template-columns:1fr} .ws .ben.nenhum{grid-column:auto} }
 .doc b{font-weight:650}.doc small{color:var(--muted);font-size:12px}
 .doc.off{cursor:default;opacity:.6;border-style:dashed}
 .doc.off:hover{border-color:var(--line)}
@@ -389,17 +412,26 @@ html.embed .ws{min-height:100vh}
       <div class="card form" id="form" hidden>
         <label class="f c7"><span>Nome do beneficiário titular</span><input data-k="nome" autocomplete="off"></label>
         <label class="f c5"><span>Motivo da rescisão</span><select data-k="motivo"></select></label>
-        <label class="f c3"><span>CPF</span><input data-k="cpf" inputmode="numeric" maxlength="14" placeholder="000.000.000-00" autocomplete="off"><small class="err" id="cpfErr"></small></label>
-        <label class="f c3"><span>E-mail</span><input data-k="email" type="email" placeholder="nome@exemplo.com" autocomplete="off"><small class="err" id="emErr"></small></label>
-        <div class="f c4"><span>Convênio Médico</span><div class="seg" id="segMed" role="group" aria-label="Convênio Médico"><button type="button" class="s" data-sn="med" data-v="PC">Paraná Clínicas</button><button type="button" class="a" data-sn="med" data-v="AM">Amil</button><button type="button" class="n" data-sn="med" data-v="N">Não</button></div><small class="op">Operadora do plano médico</small></div>
-        <div class="f c2"><span>Convênio Odonto</span><div class="seg" id="segOdo" role="group" aria-label="Convênio Odontológico"><button type="button" class="s" data-sn="odo" data-v="S">Sim</button><button type="button" class="n" data-sn="odo" data-v="N">Não</button></div><small class="op">Dental Uni</small></div>
-        <div class="amilbox" id="amilBox" hidden>
-          <span class="eyebrow">Amil · formulário de exclusão (RN 488)</span>
-          <label class="f c3"><span>Data da demissão</span><input data-k="data" inputmode="numeric" maxlength="10" placeholder="dd/mm/aaaa" autocomplete="off"><small class="err" id="dtErr"></small></label>
-          <label class="f c3"><span>Nº do beneficiário (opcional)</span><input data-k="carteira" autocomplete="off" placeholder="carteirinha Amil"></label>
-          <div class="f c3"><span>Contribuiu para o plano?</span><div class="seg" id="segContrib" role="group" aria-label="Contribuiu para o plano Amil"><button type="button" class="s" data-sn="contrib" data-v="S">Sim</button><button type="button" class="n" data-sn="contrib" data-v="N">Não</button></div><small class="op">Desconto em folha. Coparticipação não conta.</small></div>
-          <div class="f c3" id="tempoBox"><span>Tempo de contribuição (opcional)</span><div class="tempo"><label><input data-k="anos" inputmode="numeric" maxlength="2" autocomplete="off"> a</label><label><input data-k="meses" inputmode="numeric" maxlength="2" autocomplete="off"> m</label><label><input data-k="dias" inputmode="numeric" maxlength="2" autocomplete="off"> d</label></div></div>
-        </div>
+        <label class="f c6"><span>CPF</span><input data-k="cpf" inputmode="numeric" maxlength="14" placeholder="000.000.000-00" autocomplete="off"><small class="err" id="cpfErr"></small></label>
+        <label class="f c6"><span>E-mail</span><input data-k="email" type="email" placeholder="nome@exemplo.com" autocomplete="off"><small class="err" id="emErr"></small></label>
+        <section class="beneficios" aria-label="Benefícios">
+          <div class="ben-cab"><b>Benefícios</b><small>Toque na operadora do plano. Cada uma puxa o seu documento.</small></div>
+          <div class="ben-linha">
+            <span class="ben-tit">Médico</span>
+            <div class="ben-opcoes" id="segMed" role="group" aria-label="Plano médico">
+              <button type="button" class="ben" data-sn="med" data-v="PC" style="--c:#d62d3a"><i>PC</i><span><b>Paraná Clínicas</b><small>Declaração de continuidade</small></span><em></em></button>
+              <button type="button" class="ben" data-sn="med" data-v="AM" style="--c:#4b2ef2"><i>AM</i><span><b>Amil</b><small>Formulário de exclusão RN 488</small></span><em></em></button>
+              <button type="button" class="ben nenhum" data-sn="med" data-v="N"><span><b>Sem plano médico</b></span><em></em></button>
+            </div>
+          </div>
+          <div class="ben-linha">
+            <span class="ben-tit">Odonto</span>
+            <div class="ben-opcoes" id="segOdo" role="group" aria-label="Plano odontológico">
+              <button type="button" class="ben" data-sn="odo" data-v="S" style="--c:#9b1c22"><i>DU</i><span><b>Dental Uni</b><small>Termo de ciência – inativo</small></span><em></em></button>
+              <button type="button" class="ben nenhum" data-sn="odo" data-v="N"><span><b>Sem plano odonto</b></span><em></em></button>
+            </div>
+          </div>
+        </section>
         <div class="fixos">
           <details>
             <summary>O que fica em branco no PDF</summary>
@@ -407,7 +439,7 @@ html.embed .ws{min-height:100vh}
               <li>Opto / Não opto e dependentes – preenchidos pelo colaborador</li>
               <li>Paraná Clínicas: telefones, motivo do desligamento e contribuição (sim/não, anos e meses)</li>
               <li>Dental Uni: nº de registro no plano</li>
-              <li>Amil: dental, opção de manter o plano, endereço, portabilidade, mensalidade e dependentes</li>
+              <li>Amil: carteirinha, contribuição (sim/não e tempo), opção de manter o plano, endereço, portabilidade, mensalidade e dependentes. A data da demissão vai se vier na linha colada (só 81)</li>
               <li>Assinaturas do colaborador</li>
             </ul>
           </details>
@@ -486,10 +518,6 @@ function situacao(p){
   if (!p.nome) f.push("nome");
   if (!p.cpf) f.push("CPF"); else if (!cpfValido(p.cpf)) f.push("CPF inválido");
   if (!p.email) f.push("e-mail"); else if (!emailValido(p.email)) f.push("e-mail inválido");
-  if (p.med === "AM"){
-    if (p.motivo === "81"){ if (!p.data) f.push("data da demissão"); else if (!dataValida(p.data)) f.push("data inválida"); }
-    if (!p.contrib) f.push("contribuiu (Amil)");
-  }
   return f.length ? ["pend","Falta " + f.join(", ")] : ["ok","Pronto"];
 }
 const pronto = p => situacao(p)[0] === "ok";
@@ -655,13 +683,6 @@ function renderForm(){
   f.querySelectorAll("[data-k]").forEach(el => { if (document.activeElement !== el) el.value = p[el.dataset.k] || ""; });
   const off = p.motivo && !temDireito(p);
   f.querySelectorAll('[data-k="cpf"],[data-k="email"]').forEach(el => el.disabled = !!off);
-  const am = p.med === "AM" && !off; $("amilBox").hidden = !am;
-  if (am){ const sc = $("segContrib"); sc.classList.toggle("falta", !p.contrib);
-    sc.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", p.contrib === b.dataset.v));
-    $("tempoBox").style.visibility = p.contrib === "S" && p.motivo === "81" ? "" : "hidden";
-    const di = f.querySelector('[data-k="data"]'); di.disabled = p.motivo !== "81";
-    const dBad = p.motivo === "81" && p.data.length === 10 && !dataValida(p.data);
-    di.classList.toggle("bad", dBad); $("dtErr").textContent = dBad ? "Data inválida" : p.motivo === "95" ? "Não vai no formulário (comum acordo)" : ""; }
   [["med","segMed"],["odo","segOdo"]].forEach(([k,id]) => {
     const s = $(id); s.classList.toggle("falta", !off && !p[k]);
     s.querySelectorAll("button").forEach(b => { b.setAttribute("aria-pressed", p[k] === b.dataset.v); b.disabled = !!off; });
