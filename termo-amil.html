@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<script>
+/* Privacidade: nada fica guardado no navegador. Recarregar a página começa do zero. */
+(function(){
+  try{ ["wzMode","kitTab"].forEach(function(k){ localStorage.removeItem(k); }); sessionStorage.clear(); }catch(e){}
+  try{ indexedDB.deleteDatabase("organizador-docs"); }catch(e){}
+  /* ao voltar/avançar no navegador a página não é restaurada da memória: recarrega limpa */
+  addEventListener("pageshow", function(e){ if(e.persisted) location.reload(); });
+})();
+</script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formulário Amil (RN 488) – Administração de Pessoal</title>
+<style>
+:root{
+  --bg:#eef0ec; --panel:#ffffff; --ink:#1d2320; --muted:#5d6762; --line:#d5dad4;
+  --accent:#2f5d4a; --accent-ink:#ffffff; --field:#f7f8f6; color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#151a18; --panel:#1f2623; --ink:#e7ece9; --muted:#9aa59f; --line:#34403b;
+    --accent:#7fb89c; --accent-ink:#10201a; --field:#18201d; color-scheme:dark; }
+}
+
+/* ---------- Cabeçalho da marca (sempre claro) ---------- */
+.topo{position:relative;background:#fff;border-bottom:1px solid #dcdcdc;overflow:hidden;color:#1d1d1d}
+.faixa{display:grid;grid-template-columns:repeat(4,1fr);height:4px}
+.faixa i:nth-child(1){background:#79ba51}.faixa i:nth-child(2){background:#f8bb47}
+.faixa i:nth-child(3){background:#de3e62}.faixa i:nth-child(4){background:#219ba8}
+.marca{display:flex;align-items:center;gap:22px;padding:14px 32px 16px;min-height:76px;position:relative;z-index:1}
+.marca .wap{height:40px}
+.marca .sep{width:1px;height:40px;background:#d5d5d5}
+.marca .tl{height:44px}
+.marca .txt small{display:block;font-size:13px;color:#555;line-height:1.2}
+.marca .txt strong{display:block;font-size:18px;font-weight:700;line-height:1.3;color:#1d1d1d}
+.barras{position:absolute;right:0;top:4px;height:calc(100% - 4px);width:auto;pointer-events:none}
+@media (max-width:700px){ .barras{opacity:.35} .marca{gap:12px;padding:12px 16px} .marca .wap{height:30px} .marca .tl{height:32px} .marca .sep{height:30px} }
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 "Segoe UI",Aptos,Calibri,system-ui,sans-serif;}
+.app{display:grid;grid-template-columns:340px 1fr;min-height:calc(100vh - 97px)}
+aside{background:var(--panel);border-right:1px solid var(--line);padding:28px 24px;position:sticky;top:0;height:100vh;overflow:auto;align-self:start}
+h1{font-size:19px;margin:0 0 4px;font-weight:650;letter-spacing:-.01em}
+.sub{color:var(--muted);font-size:13px;margin:0 0 24px}
+label{display:block;font-size:13px;font-weight:600;margin:16px 0 6px}
+input,select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--field);color:var(--ink);font:inherit}
+input:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+.hint{font-size:12px;color:var(--muted);margin-top:5px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#extra{display:none}
+.dica{margin-top:8px;padding:8px 10px;border-left:3px solid var(--accent);background:var(--field);border-radius:0 6px 6px 0;line-height:1.45}
+.periodo{display:none;margin-top:14px;padding:10px 12px;border-radius:8px;background:var(--field);border:1px solid var(--line);font-size:13px}
+.periodo b{font-weight:650}
+.opc{margin:0 0 1.5mm 6mm}
+button{margin-top:26px;width:100%;padding:12px;border:0;border-radius:8px;background:var(--accent);color:var(--accent-ink);font:inherit;font-weight:650;cursor:pointer}
+button:hover{filter:brightness(1.08)}
+.err{color:#c0392b;font-size:13px;margin-top:10px;min-height:18px}
+main{padding:32px;overflow:auto;display:flex;justify-content:center}
+
+/* ---------- Folha A4 (sempre branca) ---------- */
+.page{width:210mm;min-height:297mm;background:#fff;color:#1a1a1a;box-shadow:0 2px 18px rgba(0,0,0,.18);
+  padding:11mm 20mm 10mm 20mm;display:flex;flex-direction:column;
+  font-family:Aptos,Calibri,Carlito,"Segoe UI",Arial,sans-serif;font-size:10.5pt;line-height:1.42;
+  font-variant-numeric:lining-nums;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page p{margin:0}
+.page b{font-weight:700}
+.logo{height:17mm;width:auto;display:block;align-self:flex-start}
+.cab{text-align:center;margin:5mm 0 5mm}
+.cab h1{font-size:13pt;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin:0;line-height:1.25}
+.cab p{font-size:10.5pt;color:#444;margin-top:1.2mm}
+.data{text-align:right;margin-bottom:4mm !important}
+.ident{display:flex;justify-content:space-between;gap:8mm;padding:2.2mm 0;border-top:.75pt solid #1a1a1a;border-bottom:.75pt solid #1a1a1a;margin-bottom:5mm}
+.ident em{font-style:normal;color:#444}
+.saud{margin-bottom:3.5mm !important}
+.corpo p{text-align:justify;margin-bottom:2.8mm}
+.opcoes{list-style:none;margin:-1mm 0 3.5mm;padding:0 0 0 4mm}
+.opcoes li{display:flex;gap:3mm;align-items:baseline;margin-bottom:1.5mm}
+.opcoes .box{flex:none;width:3.2mm;height:3.2mm;border:.75pt solid #1a1a1a;transform:translateY(.4mm)}
+.fecho{margin-top:2mm !important}
+.assin{display:grid;grid-template-columns:1fr 1fr;gap:16mm;margin-top:3mm}
+.sig{display:flex;flex-direction:column}
+.sig-top{min-height:13mm;font-size:10pt;line-height:1.35}
+.sig-line{border-top:.75pt solid #1a1a1a;margin-bottom:1.5mm}
+.sig b{font-size:10pt;line-height:1.3}
+.sig span{display:block;font-size:9pt;color:#444;line-height:1.4}
+.sig .sig-data{margin-top:3mm;color:#1a1a1a;font-size:9.5pt}
+.sig .sig-campo{margin-top:2.5mm;color:#1a1a1a;font-size:9.5pt}
+.info{margin-top:auto;padding-top:3mm;border-top:.75pt solid #9a9a9a;font-size:9pt;line-height:1.42}
+.info section+section{margin-top:3mm}
+.info h2{font-size:10pt;font-weight:700;margin:0 0 .8mm}
+.info p{text-align:justify;margin-bottom:1.5mm}
+.info .linha-campo{margin-top:3mm;font-weight:700}
+.info-gap{height:6mm}
+.testem{display:grid;grid-template-columns:1fr 1fr;gap:16mm;margin-top:6mm;font-size:9pt;line-height:2}
+.testem span{color:#444}
+
+@media (max-width:900px){
+  .app{grid-template-columns:1fr} aside{position:static;height:auto}
+  main{padding:16px} .page{transform-origin:top left}
+}
+html.embed .topo{display:none}
+html.embed .app{min-height:100vh}
+html.embed .voltar{display:none}
+@page{size:A4;margin:0}
+@media print{
+  body{background:#fff}
+  aside,.topo{display:none}
+  .app{display:block}
+  main{padding:0;display:block}
+  .page{box-shadow:none;width:210mm;min-height:0;height:296.5mm;overflow:hidden}
+}
+</style>
+<style>.voltar{display:inline-flex;align-items:center;justify-content:center;flex:none;width:36px;height:36px;margin-right:4px;border-radius:50%;border:1px solid #DCE1E5;background:#fff;color:#1E2226;text-decoration:none;transition:background .15s}.voltar:hover{background:#F1F3F5}.voltar svg{width:18px;height:18px}@media print{.voltar{display:none!important}}</style><style id="padrao-visual">
+/* Padrão visual comum a todas as etapas (fonte, botões e títulos) */
+:root{--pri:#14707C;--pri-hover:#0F5C66;--pri-ink:#FFFFFF}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--pri:#4FB8C6;--pri-hover:#6FCAD4;--pri-ink:#0B1A1D}}
+:root[data-theme="dark"]{--pri:#4FB8C6;--pri-hover:#6FCAD4;--pri-ink:#0B1A1D}
+body{font-family:"Segoe UI",Roboto,system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif!important;font-size:15px;line-height:1.5}
+:root{--accent:var(--pri);--accent-ink:var(--pri-ink)}
+@media (prefers-color-scheme:light){:root{--bg:#EEF0F2;--line:#DCE1E5;--muted:#5D6871;--field:#F4F6F7}}
+:root[data-theme="light"]{--bg:#EEF0F2;--line:#DCE1E5;--muted:#5D6871;--field:#F4F6F7}
+button{font-family:inherit;font-weight:600;font-size:.95rem}
+button:hover{background:var(--pri-hover)}
+h1{font-size:1.15rem;font-weight:700}
+</style>
+</head>
+<body>
+<script>if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add("embed")</script>
+<header class="topo">
+  <div class="faixa"><i></i><i></i><i></i><i></i></div>
+  <div class="marca">
+    <a class="voltar" href="index.html" title="Voltar ao início" aria-label="Voltar ao início"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a><img class="wap" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="Wap">
+    <span class="sep"></span>
+    <img class="tl" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="Time Legendário">
+    <div class="txt"><small>Administração de Pessoal</small><strong>Formulário Amil · exclusão (RN 488)</strong></div>
+  </div>
+  <img class="barras" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="">
+</header>
+<style>
+/* =====================================================================
+   Termos de continuidade do plano · layout de trabalho em lote
+   ===================================================================== */
+:root{
+  --ok:#2f8a4b; --ok-soft:color-mix(in srgb,#2f8a4b 13%,transparent);
+  --warn:#a86b00; --warn-soft:color-mix(in srgb,#e3a21a 18%,transparent);
+  --no:#b23b3b; --no-soft:color-mix(in srgb,#d14b4b 13%,transparent);
+  --wap-green:#79ba51; --wap-yellow:#f8bb47; --wap-pink:#de3e62; --wap-teal:#219ba8;
+  --r:14px; --shadow:0 1px 2px rgba(16,24,20,.05),0 6px 22px rgba(16,24,20,.06);
+}
+@media (prefers-color-scheme: dark){ :root{ --ok:#6fc98a; --warn:#f0b445; --no:#f08a8a; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);} .seg button[aria-pressed="true"].s{color:#0e2416 !important} }
+html.embed .ws{min-height:100vh}
+
+.ws{max-width:1500px;margin:0 auto;padding:22px 24px 40px;display:flex;flex-direction:column;gap:18px}
+.ws *{box-sizing:border-box}
+.ws button{margin:0;width:auto}
+.ws label{margin:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.eyebrow{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+
+/* ---------- botões ---------- */
+.b{font:inherit;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:10px;padding:9px 16px;font-weight:650;font-size:14px;cursor:pointer;transition:background .15s,border-color .15s,filter .15s;white-space:nowrap;text-decoration:none}
+.b svg{width:17px;height:17px;flex:none}
+.b.pri{background:var(--accent);color:var(--accent-ink)}
+.b.pri:hover{filter:brightness(1.08)}
+.b.sec{background:var(--panel);color:var(--ink);border-color:var(--line)}
+.b.sec:hover{background:var(--field)}
+.b.ghost{background:transparent;color:var(--muted);padding:7px 10px}
+.b.ghost:hover{color:var(--ink);background:var(--field)}
+.b.lg{padding:12px 20px;font-size:15px}
+.b:disabled{opacity:.45;cursor:not-allowed;filter:none}
+.b:focus-visible,.seg button:focus-visible,.item:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* ---------- 1. importação ---------- */
+.imp{display:grid;grid-template-columns:auto 1fr auto;gap:0;overflow:hidden}
+.imp-n{display:grid;place-items:center;width:58px;background:color-mix(in srgb,var(--accent) 8%,transparent);border-right:1px solid var(--line);font-weight:800;color:var(--accent);font-size:20px}
+.imp-area{padding:14px 16px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.imp-area textarea{width:100%;min-height:78px;max-height:220px;resize:vertical;border:1px dashed color-mix(in srgb,var(--accent) 45%,var(--line));border-radius:10px;background:var(--field);color:var(--ink);padding:10px 12px;font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,monospace}
+.imp-area textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-style:solid}
+.imp-acoes{display:flex;flex-direction:column;justify-content:center;gap:8px;padding:14px 18px;border-left:1px solid var(--line);min-width:250px}
+.msg{font-size:12.5px;color:var(--muted);min-height:18px}
+.msg .ok{color:var(--ok);font-weight:650}
+
+/* ---------- 2. resumo ---------- */
+.barra{display:flex;flex-wrap:wrap;align-items:stretch;gap:12px}
+.kpis{display:flex;gap:10px;flex-wrap:wrap}
+.kpi{min-width:112px;padding:10px 14px;display:flex;flex-direction:column;gap:2px;border-left:4px solid var(--line)}
+.kpi b{font-size:24px;line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi span{font-size:12px;color:var(--muted);font-weight:600}
+.kpi.ok{border-left-color:var(--ok)} .kpi.ok b{color:var(--ok)}
+.kpi.pend{border-left-color:#e3a21a} .kpi.pend b{color:var(--warn)}
+.kpi.nao{border-left-color:#d14b4b} .kpi.nao b{color:var(--no)}
+.meta{flex:1;min-width:260px;padding:10px 16px;display:flex;flex-direction:column;justify-content:center;gap:3px;font-size:13px}
+.meta div{display:flex;gap:8px;align-items:baseline}
+.meta .eyebrow{min-width:64px}
+.zipbox{display:flex;align-items:center;padding:10px 14px}
+
+/* ---------- 3. área de trabalho ---------- */
+.trab{display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr);gap:18px;align-items:start}
+.lista{position:sticky;top:12px;display:flex;flex-direction:column;max-height:calc(100vh - 24px);overflow:hidden}
+.lista-top{padding:14px 16px 10px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.lista-top h2{margin:0;font-size:16px;display:flex;align-items:center;gap:8px}
+.lista-top h2 small{font-weight:600;color:var(--muted);font-size:12.5px}
+.filtros{display:flex;gap:6px;flex-wrap:wrap}
+.filtro{all:unset;cursor:pointer;font-size:12px;font-weight:650;padding:4px 10px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}
+.filtro[aria-pressed="true"]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.todos{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.todos b{color:var(--ink);font-weight:650}.todos .grp{display:inline-flex;align-items:center;gap:6px}
+.itens{overflow:auto;padding:6px;display:flex;flex-direction:column;gap:2px;min-height:120px}
+.item{all:unset;display:grid;grid-template-columns:10px 1fr auto;gap:10px;align-items:center;padding:10px 10px 10px 12px;border-radius:10px;cursor:pointer;position:relative}
+.item:hover{background:var(--field)}
+.item.sel{background:color-mix(in srgb,var(--accent) 11%,transparent)}
+.item.sel::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:3px;border-radius:3px;background:var(--accent)}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.dot.ok{background:var(--ok)} .dot.pend{background:#e3a21a} .dot.nao{background:#d14b4b}
+.item .nm{display:block;font-weight:650;font-size:13.5px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item .sb{font-size:12px;color:var(--muted);margin-top:2px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.item.off .nm{color:var(--muted);font-weight:600}
+.tag{font-size:10.5px;font-weight:750;letter-spacing:.02em;padding:1px 6px;border-radius:5px;border:1px solid var(--line);color:var(--muted)}
+.tag.on{border-color:transparent;background:var(--ok-soft);color:var(--ok)}
+.lista-pe{border-top:1px solid var(--line);padding:8px 10px;display:flex;justify-content:space-between}
+.vazio{padding:26px 18px;text-align:center;color:var(--muted);font-size:13.5px;line-height:1.5}
+.vazio b{display:block;color:var(--ink);font-size:15px;margin-bottom:4px}
+
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:99px;white-space:nowrap;background:var(--field);color:var(--muted)}
+.chip.ok{background:var(--ok-soft);color:var(--ok)}
+.chip.pend{background:var(--warn-soft);color:var(--warn)}
+.chip.nao{background:var(--no-soft);color:var(--no)}
+
+/* ---------- detalhe ---------- */
+.det{min-width:0;display:flex;flex-direction:column;gap:16px}
+.det-cab{position:sticky;top:12px;z-index:5;overflow:hidden}
+.nav{display:flex;align-items:center;gap:12px;padding:12px 14px}
+.nav .quem{flex:1;min-width:0;text-align:center}
+.nav .quem b{display:block;font-size:17px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nav .quem small{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-size:12.5px;margin-top:2px}
+.docs-puxados{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 14px;border-top:1px solid var(--line);background:color-mix(in srgb,var(--field) 70%,transparent)}
+.doc{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:9px;padding:6px 12px 6px 8px;border-radius:10px;border:1px solid var(--line);background:var(--panel);font-size:13px}
+.doc:hover{border-color:var(--accent)}
+.doc i{display:grid;place-items:center;width:26px;height:26px;border-radius:7px;font-style:normal;font-size:11px;font-weight:800;color:#fff}
+.doc i.pc{background:#d62d3a}.doc i.du{background:#9b1c22}
+.doc b{font-weight:650}.doc small{color:var(--muted);font-size:12px}
+.doc.off{cursor:default;opacity:.6;border-style:dashed}
+.doc.off:hover{border-color:var(--line)}
+.docs-puxados .nada{font-size:13px;color:var(--muted)}
+
+.form[hidden],.det-cab[hidden]{display:none}
+.form{padding:16px 18px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px 16px}
+.f{display:flex;flex-direction:column;gap:6px;min-width:0}
+.f > span{font-size:12px;font-weight:650;color:var(--muted)}
+.f input,.f select{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:var(--field);color:var(--ink);font:inherit;font-size:14px}
+.f input:focus,.f select:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+.f input.bad{border-color:var(--no);background:var(--no-soft)}
+.f small.err{color:var(--no);font-size:12px;min-height:0;margin:0}.f small.err:empty{display:none}
+.c12{grid-column:span 12}.c2{grid-column:span 2}.c6{grid-column:span 6}.c5{grid-column:span 5}.c4{grid-column:span 4}.c3{grid-column:span 3}.c7{grid-column:span 7}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--field);width:100%}
+.seg button{all:unset;flex:1;text-align:center;cursor:pointer;padding:9px 0;font-size:14px;font-weight:650;color:var(--muted)}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed="true"].s{background:var(--ok);color:#fff}
+.seg button[aria-pressed="true"].n{background:#7c8682;color:#fff}
+.seg.falta{border-color:#e3a21a;box-shadow:0 0 0 3px var(--warn-soft)}
+.seg.mini{width:auto}.seg.mini button{padding:4px 10px;font-size:12px}
+.f .op{font-size:11.5px;color:var(--muted)}
+.fixos{grid-column:span 12;display:flex;flex-wrap:wrap;gap:6px 18px;padding-top:12px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--muted)}
+.fixos b{color:var(--ink);font-weight:650}
+.fixos details{flex-basis:100%}
+.fixos summary{cursor:pointer;font-weight:650;color:var(--ink)}
+.fixos ul{margin:6px 0 0;padding-left:18px;line-height:1.6}
+
+.sem{padding:28px;text-align:center;border-style:dashed;color:var(--muted);line-height:1.55}
+.sem b{display:block;color:var(--ink);font-size:17px;margin-bottom:4px}
+.sem.nao{border-color:color-mix(in srgb,#d14b4b 45%,var(--line));background:var(--no-soft)}
+.sem.nao b{color:var(--no)}
+
+.paginas{display:flex;flex-direction:column;align-items:center;gap:20px}
+.paginas h3{scroll-margin-top:190px;margin:8px 0 -6px;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.paginas h3::before,.paginas h3::after{content:"";width:40px;height:1px;background:var(--line)}
+.paginas canvas{display:block;width:min(210mm,100%);height:auto;background:#fff;border-radius:3px;box-shadow:0 1px 3px rgba(0,0,0,.12),0 10px 30px rgba(0,0,0,.10)}
+
+.erro{color:var(--no);font-size:13px;font-weight:600}
+.erro:empty{display:none}
+.sinal{display:flex;gap:14px;align-items:flex-start;padding:14px 18px;border-color:color-mix(in srgb,#d14b4b 40%,var(--line));background:linear-gradient(0deg,var(--no-soft),var(--no-soft)),var(--panel)}
+.sinal[hidden]{display:none}
+.sinal-ic{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--no);color:#fff;font-weight:800}
+.sinal-tx{display:flex;flex-direction:column;gap:2px;font-size:13px;color:var(--muted);min-width:0}
+.sinal-tx b{color:var(--no);font-size:14.5px}
+.sinal-tx ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.sinal-tx li{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:4px 10px;color:var(--ink);font-size:12.5px}
+.sinal-tx li small{color:var(--muted);margin-left:6px}
+
+@media (max-width:1100px){
+  .trab{grid-template-columns:minmax(0,1fr)}
+  .lista{position:static;max-height:420px}
+  .c5,.c7,.c4,.c3,.c6{grid-column:span 6}.c2{grid-column:span 3}
+}
+@media (max-width:720px){
+  .ws{padding:14px 12px 30px}
+  .imp{grid-template-columns:1fr}.imp-n{display:none}.imp-acoes{border-left:0;border-top:1px solid var(--line);min-width:0}
+  .c5,.c7,.c4,.c3,.c6{grid-column:span 12}.c2{grid-column:span 6}
+  .nav .b span{display:none}
+}
+</style>
+
+<div class="ws">
+  <!-- 1. Importar -->
+  <section class="card imp" aria-labelledby="impT">
+    <div class="imp-n" aria-hidden="true">1</div>
+    <div class="imp-area">
+      <label class="eyebrow" id="impT" for="cola">Cole as linhas da planilha de rescisões</label>
+      <textarea id="cola" autocomplete="off" spellcheck="false" placeholder="Copie as colunas de NOME até MOTIVO no Excel e cole aqui (Ctrl+V). Ex.:&#10;JEAN RUDNICK   02/12/2026   11/12/2026   81 - RESCISAO SJC INICIAT. EMPRESA&#10;A primeira data da linha vira a data da demissão. Para completar o CPF, cole também linhas com nome e CPF."></textarea>
+      <div class="msg" id="colaMsg" aria-live="polite">Ao colar, os colaboradores entram na lista. Se o nome já estiver lá, os dados que faltam são completados.</div>
+    </div>
+    <div class="imp-acoes">
+      <button class="b pri" id="importar" type="button">Trazer para a lista</button>
+      <button class="b sec" id="btnCad" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h8"/></svg>
+        Planilha de cadastro</button>
+      <input type="file" id="cadFile" accept=".xlsx,.xls,.xlsm,.csv" hidden>
+      <div class="msg" id="cadMsg">NOME, CPF e, se tiver, carteirinha Amil.</div>
+    </div>
+  </section>
+
+  <!-- 2. Resumo -->
+  <section class="barra" aria-label="Resumo">
+    <div class="kpis">
+      <div class="card kpi"><b id="kTot">0</b><span>na lista</span></div>
+      <div class="card kpi ok"><b id="kOk">0</b><span>prontos</span></div>
+      <div class="card kpi pend"><b id="kPend">0</b><span>pendentes</span></div>
+    </div>
+    <div class="card meta">
+      <div><span class="eyebrow">Empresa</span><b>FRESNOMAQ INDÚSTRIA DE MÁQUINAS SA</b><span style="font-size:12px">· Amil só médico</span></div>
+      <div><span class="eyebrow">Contrato</span><input id="contrato" class="mini-in" inputmode="numeric" autocomplete="off" placeholder="nº do contrato Amil (opcional)"></div>
+      <div><span class="eyebrow">Local</span><input id="cidade" class="mini-in" autocomplete="off" value="Curitiba"><span style="font-size:12px">· <span id="dataTxt"></span></span></div>
+    </div>
+    <div class="card zipbox">
+      <button class="b pri lg" id="baixarZip" type="button" disabled>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+        <span id="zipTxt">Baixar todos (ZIP)</span></button>
+    </div>
+  </section>
+  <div class="erro" id="err" role="alert"></div>
+
+  <!-- 3. Trabalho -->
+  <section class="trab">
+    <div class="card lista" role="region" aria-label="Colaboradores">
+      <div class="lista-top">
+        <h2>Colaboradores <small id="lstCount"></small></h2>
+        <div class="filtros" role="group" aria-label="Filtrar">
+          <button class="filtro" data-f="todos" aria-pressed="true">Todos</button>
+          <button class="filtro" data-f="ok" aria-pressed="false">Prontos</button>
+          <button class="filtro" data-f="pend" aria-pressed="false">Pendentes</button>
+        </div>
+        <div class="todos" id="massa" hidden>Contribuiu (para todos):
+          <span class="seg mini"><button type="button" class="s" data-todos="contrib" data-v="S">Sim</button><button type="button" class="n" data-todos="contrib" data-v="N">Não</button></span>
+        </div>
+      </div>
+      <div class="itens" id="itens" role="listbox" aria-label="Lista de colaboradores"></div>
+      <div class="lista-pe">
+        <button class="b ghost" id="addLinha" type="button">+ Adicionar manualmente</button>
+        <button class="b ghost" id="limpar" type="button">Limpar lista</button>
+      </div>
+    </div>
+
+    <div class="det" id="det">
+      <div class="card det-cab" id="detCab" hidden>
+        <div class="nav">
+          <button class="b sec" id="antes" type="button" title="Colaborador anterior (←)">◀ <span>Anterior</span></button>
+          <div class="quem"><b id="navNome"></b><small><span id="navPos"></span><span id="navSt"></span></small></div>
+          <button class="b sec" id="baixarUm" type="button" title="Baixar o PDF deste colaborador">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg><span>PDF</span></button>
+          <button class="b pri" id="depois" type="button" title="Próximo colaborador (→)"><span>Próximo</span> ▶</button>
+        </div>
+        <div class="docs-puxados" id="docsPuxados" aria-live="polite"></div>
+      </div>
+
+      <div class="card form" id="form" hidden>
+        <label class="f c7"><span>Nome do beneficiário titular</span><input data-k="nome" autocomplete="off"></label>
+        <label class="f c5"><span>Motivo da rescisão</span><select data-k="motivo"></select><small class="op" id="motAmil"></small></label>
+        <label class="f c4"><span>CPF</span><input data-k="cpf" inputmode="numeric" maxlength="14" placeholder="000.000.000-00" autocomplete="off"><small class="err" id="cpfErr"></small></label>
+        <label class="f c4"><span>Data da demissão</span><input data-k="data" inputmode="numeric" maxlength="10" placeholder="dd/mm/aaaa" autocomplete="off"><small class="err" id="dtErr"></small></label>
+        <label class="f c4"><span>Nº do beneficiário de saúde <em class="op">(opcional)</em></span><input data-k="carteira" autocomplete="off" placeholder="carteirinha Amil"></label>
+        <div class="f c4"><span>Contribuiu para o plano de saúde?</span><div class="seg" id="segContrib" role="group" aria-label="Contribuiu para o plano"><button type="button" class="s" data-sn="contrib" data-v="S">Sim</button><button type="button" class="n" data-sn="contrib" data-v="N">Não</button></div><small class="op">Desconto em folha da mensalidade. Coparticipação e dependentes não contam.</small></div>
+        <div class="f c8" id="tempoBox"><span>Tempo de contribuição <em class="op">(opcional, só se contribuiu)</em></span>
+          <div class="tempo"><label><input data-k="anos" inputmode="numeric" maxlength="2" autocomplete="off"> anos</label><label><input data-k="meses" inputmode="numeric" maxlength="2" autocomplete="off"> meses</label><label><input data-k="dias" inputmode="numeric" maxlength="2" autocomplete="off"> dias</label></div></div>
+        <div class="fixos">
+          <details>
+            <summary>O que fica em branco no PDF</summary>
+            <ul>
+              <li>Tudo de dental (a Amil é só médico): nº do beneficiário de dental e pergunta de contribuição dental</li>
+              <li>Quer / não quer manter o benefício, data da opção, endereço e declaração – preenchidos pelo colaborador</li>
+              <li>Prazo da portabilidade e valor da mensalidade (dependem da data de exclusão na Amil)</li>
+              <li>Dependentes a excluir, troca de plano (pág. 3) e assinatura do ex-empregado</li>
+            </ul>
+          </details>
+          <button class="b ghost" id="remover" type="button" style="margin-left:auto">Remover da lista</button>
+        </div>
+      </div>
+
+      <div id="aviso"></div>
+      <div class="paginas" id="paginas"></div>
+    </div>
+  </section>
+</div>
+<style>
+.mini-in{width:auto!important;flex:1;max-width:260px;padding:5px 9px!important;border:1px solid var(--line);border-radius:7px;background:var(--field);color:var(--ink);font:inherit;font-size:13px}
+.c8{grid-column:span 8}
+.tempo{display:flex;gap:14px;flex-wrap:wrap}
+.tempo label{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);font-weight:600}
+.tempo input{width:64px!important}
+.f em.op{font-style:normal;font-weight:500}
+.doc i.am{background:#4b2ef2}
+@media (max-width:1100px){ .c8{grid-column:span 12} }
+</style>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" integrity="sha512-XMVd28F1oH/O71fzwBnV7HucLxVwtxf26XV8P4wPk26EDxuGZ91N8bsOttmnomcCD3CS5ZMRL50H0GgOHvegtg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" integrity="sha512-r22gChDnGvBylk90+2e/ycr3RVrDi8DIOkIGNhJlKfuyQM4tIRAI062MaV8sfjQKYVGjOBaZBOA87z+IhZE9DA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script>
+/* Modelo original da Amil (RN 488), salvo no repositório ao lado desta página: o texto é escrito por cima dos campos em branco. */
+const MODELO_AMIL = "Formulario%20de%20Movimentacao%20Cadastral_RN%20488_Amil_Atualizado.pdf";
+/* Carimbo (razão social + CNPJ) e assinatura do contratante: a mesma dos termos do plano, lida de termo-plano.html. */
+let ASSINATURA_CONTRATANTE = null;
+const termoPlano = fetch("termo-plano.html").then(r => r.text()).then(t => {
+  const m = /ASSINATURA_CONTRATANTE\s*=\s*"(data:image\/png;base64,[^"]+)"/.exec(t);
+  if (m) ASSINATURA_CONTRATANTE = m[1];
+  ["wap","tl","barras"].forEach(c => { const r = new RegExp('<img class="' + c + '" src="(data:image/png;base64,[^"]+)"').exec(t);
+    const el = document.querySelector("header.topo img." + c); if (r && el) el.src = r[1]; });
+  return ASSINATURA_CONTRATANTE;
+}).catch(e => { console.error(e); return null; });
+</script>
+<script>
+(function(){
+const $ = id => document.getElementById(id);
+const EMPRESA = "FRESNOMAQ INDÚSTRIA DE MÁQUINAS SA";
+const MESES = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+const MOTIVOS = { "80":"80 – Justa causa", "81":"81 – Sem justa causa (iniciativa da empresa)", "83":"83 – Pedido de demissão", "84":"84 – Morte",
+  "87":"87 – Término do contrato de experiência", "88":"88 – Antecipação (iniciativa da empresa)", "89":"89 – Antecipação (iniciativa do funcionário)", "95":"95 – Comum acordo" };
+const MOT_CURTO = { "80":"Justa causa", "81":"Sem justa causa", "83":"Pedido de demissão", "84":"Morte", "87":"Término experiência", "88":"Antecipação empresa", "89":"Antecipação funcionário", "95":"Comum acordo" };
+/* Caixa marcada em "Motivo do cancelamento" (pág. 1). Coordenadas da caixa: x0, topo, x1, base (pontos, a partir do topo). */
+const CX = {
+  pedido:   { txt:"Pedido de demissão",                     box:[36.7,174.0,44.7,182.0] },
+  sjc:      { txt:"Demissão/exoneração sem justa causa",    box:[228.4,174.3,236.4,182.3] },
+  justa:    { txt:"Demissão por justa causa",               box:[435.0,174.3,443.1,182.3] },
+  obito:    { txt:"Óbito do titular",                       box:[154.0,196.2,162.1,204.2] },
+  acordo:   { txt:"Extinção por acordo (art. 484-A da CLT)", box:[36.7,217.8,44.7,225.8] },
+  termino:  { txt:"Término de contrato de trabalho/estágio", box:[359.0,217.8,367.1,225.8] }
+};
+const MOT_AMIL = { "80":"justa", "81":"sjc", "83":"pedido", "84":"obito", "87":"termino", "88":"termino", "89":"termino", "95":"acordo" };
+/* direito à manutenção (arts. 30 e 31 da Lei 9.656/98) */
+const COM_DIREITO = ["81"];
+pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+const cidade = () => ($("cidade").value || "").trim() || "Curitiba";
+function hoje(){ const d = new Date(); return `${String(d.getDate()).padStart(2,"0")} de ${MESES[d.getMonth()]} de ${d.getFullYear()}`; }
+const localData = () => `${cidade()}, ${hoje()}`;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* ---------- CPF, datas e nomes ---------- */
+const soDig = s => (s||"").replace(/\D/g,"");
+function mascaraCpf(s){ const d = soDig(s).slice(0,11);
+  return d.replace(/^(\d{3})(\d)/,"$1.$2").replace(/^(\d{3})\.(\d{3})(\d)/,"$1.$2.$3").replace(/\.(\d{3})(\d{1,2})$/,".$1-$2"); }
+function cpfValido(s){ const d = soDig(s); if (d.length!==11 || /^(\d)\1{10}$/.test(d)) return false;
+  for (let t=9; t<11; t++){ let s2=0; for (let i=0;i<t;i++) s2 += +d[i]*(t+1-i); if (((s2*10)%11)%10 !== +d[t]) return false; } return true; }
+function mascaraData(s){ const d = soDig(s).slice(0,8); return d.replace(/^(\d{2})(\d)/,"$1/$2").replace(/^(\d{2})\/(\d{2})(\d)/,"$1/$2/$3"); }
+function dataValida(s){ const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(s||""); if (!m) return false;
+  const d = new Date(+m[3], +m[2]-1, +m[1]); return d.getDate() === +m[1] && d.getMonth() === +m[2]-1 && +m[3] > 1990; }
+function normData(s){ const m = /^(\d{1,2})\/(\d{1,2})\/(\d{2,4})$/.exec(s); if (!m) return "";
+  const a = m[3].length === 2 ? "20" + m[3] : m[3]; return `${m[1].padStart(2,"0")}/${m[2].padStart(2,"0")}/${a}`; }
+const chave = s => (s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase().replace(/[^A-Z ]/g," ").replace(/\s+/g," ").trim();
+const limpaNome = s => (s||"").replace(/\s+/g," ").trim();
+
+/* ---------- Estado ---------- */
+let pessoas = [], uid = 0, selId = null, filtro = "todos";
+const atual = () => pessoas.find(p => p.id === selId);
+const pedeData = p => p.motivo === "81";
+const contribComDireito = p => p.contrib === "S" && COM_DIREITO.includes(p.motivo);
+function acharPessoa(nome){
+  const k = chave(nome); if (!k) return null;
+  let p = pessoas.find(x => chave(x.nome) === k); if (p) return p;
+  const t = k.split(" ");
+  if (t.length >= 2) p = pessoas.filter(x => { const u = chave(x.nome).split(" "); return u[0] === t[0] && u[u.length-1] === t[t.length-1]; });
+  return p && p.length === 1 ? p[0] : null;
+}
+function situacao(p){
+  const f = [];
+  if (!p.nome) f.push("nome");
+  if (!p.motivo) f.push("motivo");
+  if (!p.cpf) f.push("CPF"); else if (!cpfValido(p.cpf)) f.push("CPF inválido");
+  if (pedeData(p)){ if (!p.data) f.push("data"); else if (!dataValida(p.data)) f.push("data inválida"); }
+  if (!p.contrib) f.push("contribuiu?");
+  return f.length ? ["pend","Falta " + f.join(", ")] : ["ok","Pronto"];
+}
+const pronto = p => situacao(p)[0] === "ok";
+const novaPessoa = (o = {}) => ({ id: ++uid, nome:"", motivo:"", cpf:"", data:"", carteira:"", contrib:"", anos:"", meses:"", dias:"", ...o });
+
+/* ---------- Colar do Excel ---------- */
+function lerLinha(linha){
+  let t = " " + linha.replace(/\t/g,"  ") + " ", r = {};
+  const em = t.match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/);
+  if (em) t = t.replace(em[0]," ");
+  const cp = t.match(/(?<![\d\/])\d{3}\.?\d{3}\.?\d{3}-?\d{2}(?![\d\/])/);
+  if (cp){ r.cpf = mascaraCpf(cp[0]); t = t.replace(cp[0]," "); }
+  const dt = t.match(/\b\d{1,2}\/\d{1,2}\/\d{2,4}\b/);
+  if (dt) r.data = normData(dt[0]);
+  t = t.replace(/\b\d{1,2}\/\d{1,2}\/\d{2,4}\b/g," ");
+  const mt = t.match(/(?<!\d)(80|81|83|84|87|88|89|95)(?!\d)\s*(-\s*[A-Za-zÀ-ÿ.]+(?: +[A-Za-zÀ-ÿ.]+)*)?/);
+  if (mt){ r.motivo = mt[1]; t = t.replace(mt[0]," "); }
+  let nome = "";
+  if (linha.includes("\t")){
+    for (const c of linha.split("\t")){
+      const v = c.trim();
+      if (!v || /@/.test(v) || /^\d/.test(v) || /\d{3}\.?\d{3}\.?\d{3}-?\d{2}/.test(v)) continue;
+      const n = limpaNome(v.replace(/[^A-Za-zÀ-ÿ' ]+/g," "));
+      if (n.split(" ").length >= 2){ nome = n; break; }
+    }
+  } else {
+    t = t.replace(/\b\d+\s*-\s*(INDENIZADO|TRABALHADO|NAO TEM AVISO|NÃO TEM AVISO)\b/gi," ");
+    nome = limpaNome(t.replace(/[^A-Za-zÀ-ÿ' ]+/g," "));
+  }
+  if (nome.split(" ").length >= 2 && !/^(NOME|MOTIVO|CPF|E-?MAIL)\b/i.test(nome)) r.nome = nome.toUpperCase();
+  return r;
+}
+function importarTexto(txt){
+  let novos = 0, completados = 0, ignoradas = 0;
+  txt.split(/\r?\n/).forEach(l => {
+    if (!l.trim()) return;
+    const r = lerLinha(l);
+    if (!r.nome){ ignoradas++; return; }
+    const p = acharPessoa(r.nome);
+    if (p){ let mudou = false;
+      ["motivo","cpf","data"].forEach(k => { if (r[k] && p[k] !== r[k]){ p[k] = r[k]; mudou = true; } });
+      if (mudou) completados++;
+    } else { pessoas.push(novaPessoa({ nome: r.nome, motivo: r.motivo || "", cpf: r.cpf || "", data: r.data || "" })); novos++; }
+  });
+  return { novos, completados, ignoradas };
+}
+$("importar").addEventListener("click", () => {
+  const r = importarTexto($("cola").value), partes = [];
+  if (r.novos) partes.push(`${r.novos} incluído(s)`);
+  if (r.completados) partes.push(`${r.completados} completado(s)`);
+  $("colaMsg").innerHTML = (partes.length ? `<span class="ok">✓ ${partes.join(", ")}.</span>` : "Nenhum nome encontrado no texto colado.")
+    + (r.ignoradas ? ` ${r.ignoradas} linha(s) sem nome ignorada(s).` : "");
+  if (r.novos || r.completados) $("cola").value = "";
+  if (!atual()) selId = (pessoas[0] || {}).id || null;
+  tudo();
+});
+$("cola").addEventListener("paste", () => setTimeout(() => $("importar").click(), 0));
+
+/* ---------- Planilha de cadastro ---------- */
+$("btnCad").addEventListener("click", () => $("cadFile").click());
+$("cadFile").addEventListener("change", async e => {
+  const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+  if (typeof XLSX === "undefined"){ $("cadMsg").textContent = "Não foi possível abrir planilhas agora. Verifique a conexão e recarregue."; return; }
+  try{
+    const wb = XLSX.read(await f.arrayBuffer(), { type:"array" });
+    let cruz = 0, achouCab = false;
+    for (const nomeAba of wb.SheetNames){
+      const linhas = XLSX.utils.sheet_to_json(wb.Sheets[nomeAba], { header:1, raw:false, defval:"" });
+      for (let h = 0; h < Math.min(linhas.length, 15); h++){
+        const cab = linhas[h].map(c => chave(String(c)));
+        const iN = cab.findIndex(c => /^NOME( COMPLETO| DO (FUNCIONARIO|COLABORADOR|EMPREGADO|BENEFICIARIO|TITULAR))?$/.test(c));
+        const iC = cab.findIndex(c => /^CPF\b/.test(c));
+        const iK = cab.findIndex(c => /CARTEIR|BENEFICIARIO|MARCA OTICA|CODIGO AMIL|MATRICULA AMIL/.test(c) && !/NOME/.test(c));
+        if (iN < 0 || (iC < 0 && iK < 0)) continue;
+        achouCab = true;
+        for (const lin of linhas.slice(h+1)){
+          const p = acharPessoa(String(lin[iN]||"")); if (!p) continue;
+          let m = false;
+          if (iC >= 0 && !cpfValido(p.cpf) && cpfValido(String(lin[iC]).padStart(11,"0"))){ p.cpf = mascaraCpf(String(lin[iC]).padStart(11,"0")); m = true; }
+          const k = iK >= 0 ? String(lin[iK]).trim() : "";
+          if (k && !p.carteira){ p.carteira = k; m = true; }
+          if (m) cruz++;
+        }
+        break;
+      }
+    }
+    $("cadMsg").innerHTML = !achouCab ? "Não achei as colunas NOME e CPF/carteirinha nessa planilha."
+      : `<span class="ok">✓ ${cruz} completado(s)</span> com ${esc(f.name)}.`;
+    tudo();
+  }catch(err){ console.error(err); $("cadMsg").textContent = "Não consegui ler essa planilha."; }
+});
+
+/* ---------- Lista ---------- */
+const visiveis = () => pessoas.filter(p => filtro === "todos" || situacao(p)[0] === filtro);
+function renderLista(){
+  const box = $("itens"), vis = visiveis();
+  $("lstCount").textContent = pessoas.length ? `· ${pessoas.length}` : "";
+  if (!pessoas.length){ box.innerHTML = `<div class="vazio"><b>Nenhum colaborador ainda</b>Cole as linhas da planilha de rescisões no campo acima.</div>`; return; }
+  if (!vis.length){ box.innerHTML = `<div class="vazio">Ninguém neste filtro.</div>`; return; }
+  box.innerHTML = vis.map(p => {
+    const [cls, txt] = situacao(p);
+    const tag = `<span class="tag ${p.contrib==="S"?"on":""}" title="Contribuiu para o plano">CONTRIB ${p.contrib==="S"?"✓":p.contrib==="N"?"✗":"?"}</span>`;
+    return `<button class="item ${p.id===selId?"sel":""}" role="option" aria-selected="${p.id===selId}" data-id="${p.id}">
+      <span class="dot ${cls}"></span>
+      <span style="min-width:0"><span class="nm">${esc(p.nome || "(sem nome)")}</span><span class="sb">${p.motivo ? esc(p.motivo + " · " + MOT_CURTO[p.motivo]) : "sem motivo"} ${tag}</span></span>
+      <span class="chip ${cls}">${txt}</span></button>`;
+  }).join("");
+}
+$("itens").addEventListener("click", e => { const it = e.target.closest(".item"); if (it) selecionar(+it.dataset.id); });
+document.querySelectorAll(".filtro").forEach(b => b.addEventListener("click", () => {
+  filtro = b.dataset.f; document.querySelectorAll(".filtro").forEach(x => x.setAttribute("aria-pressed", x === b)); renderLista();
+}));
+$("massa").addEventListener("click", e => {
+  const b = e.target.closest("[data-todos]"); if (!b) return;
+  pessoas.forEach(p => p[b.dataset.todos] = b.dataset.v); tudo();
+});
+$("addLinha").addEventListener("click", () => { const p = novaPessoa(); pessoas.push(p); selId = p.id; filtro = "todos";
+  document.querySelectorAll(".filtro").forEach(x => x.setAttribute("aria-pressed", x.dataset.f === "todos")); tudo(); document.querySelector('#form [data-k="nome"]').focus(); });
+$("limpar").addEventListener("click", () => { if (pessoas.length && !confirm("Limpar a lista de colaboradores?")) return; pessoas = []; selId = null; tudo(); });
+
+/* ---------- Resumo ---------- */
+function renderResumo(){
+  const ok = pessoas.filter(pronto).length;
+  $("kTot").textContent = pessoas.length; $("kOk").textContent = ok; $("kPend").textContent = pessoas.length - ok;
+  $("baixarZip").disabled = !ok;
+  $("zipTxt").textContent = ok ? `Baixar ${ok} PDF${ok>1?"s":""} (ZIP)` : "Baixar todos (ZIP)";
+  $("massa").hidden = !pessoas.length;
+}
+
+/* ---------- Detalhe do selecionado ---------- */
+$("form").querySelector('[data-k="motivo"]').innerHTML = `<option value="">Selecione…</option>` + Object.entries(MOTIVOS).map(([k,v]) => `<option value="${k}">${v}</option>`).join("");
+function renderForm(){
+  const p = atual();
+  $("form").hidden = $("detCab").hidden = !p;
+  if (!p) return;
+  const f = $("form");
+  f.querySelectorAll("[data-k]").forEach(el => { if (document.activeElement !== el) el.value = p[el.dataset.k] || ""; });
+  f.querySelector('[data-k="data"]').disabled = !pedeData(p);
+  $("motAmil").textContent = p.motivo ? "No formulário: " + CX[MOT_AMIL[p.motivo]].txt + (pedeData(p) ? " + data da demissão" : "") : "";
+  const s = $("segContrib"); s.classList.toggle("falta", !p.contrib);
+  s.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", p.contrib === b.dataset.v));
+  $("tempoBox").style.display = p.contrib === "S" ? "" : "none";
+  marcarCampos(p);
+}
+function marcarCampos(p){
+  const f = $("form"), c = f.querySelector('[data-k="cpf"]'), d = f.querySelector('[data-k="data"]');
+  const cBad = p.cpf.length === 14 && !cpfValido(p.cpf), dBad = pedeData(p) && p.data.length === 10 && !dataValida(p.data);
+  c.classList.toggle("bad", cBad); $("cpfErr").textContent = cBad ? "CPF inválido" : "";
+  d.classList.toggle("bad", dBad); $("dtErr").textContent = dBad ? "Data inválida" : (!pedeData(p) && p.motivo ? "Só vai no formulário quando é sem justa causa" : "");
+}
+function renderNav(){
+  const p = atual(); if (!p) return;
+  const lista = visiveis().some(x => x.id === p.id) ? visiveis() : pessoas, i = lista.findIndex(x => x.id === p.id), [cls, txt] = situacao(p);
+  $("navNome").textContent = p.nome || "(sem nome)";
+  $("navPos").textContent = `${i+1} de ${lista.length}`;
+  $("navSt").innerHTML = `<span class="chip ${cls}">${txt}</span>`;
+  $("antes").disabled = i <= 0; $("depois").disabled = i >= lista.length - 1;
+  $("baixarUm").disabled = !pronto(p);
+}
+function selecionar(id){
+  selId = id; renderLista(); renderForm(); renderNav(); agendarPrevia();
+  const it = document.querySelector(`#itens .item[data-id="${id}"]`); if (it) it.scrollIntoView({ block:"nearest" });
+  const topo = $("det").getBoundingClientRect().top + window.scrollY - 12;
+  if (window.scrollY > topo) window.scrollTo({ top: topo });
+}
+function irPara(d){
+  const p = atual(), lista = p && visiveis().some(x => x.id === p.id) ? visiveis() : pessoas;
+  let i = lista.findIndex(x => x.id === selId); i = Math.min(lista.length - 1, Math.max(0, i + d));
+  if (lista[i]) selecionar(lista[i].id);
+}
+$("antes").addEventListener("click", () => irPara(-1));
+$("depois").addEventListener("click", () => irPara(1));
+document.addEventListener("keydown", e => {
+  if (e.target.closest("input,select,textarea") || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.key === "ArrowRight" || e.key === "PageDown"){ e.preventDefault(); irPara(1); }
+  else if (e.key === "ArrowLeft" || e.key === "PageUp"){ e.preventDefault(); irPara(-1); }
+});
+let eTimer = null;
+$("form").addEventListener("input", e => {
+  const k = e.target.dataset.k, p = atual(); if (!k || !p) return;
+  if (k === "cpf") e.target.value = mascaraCpf(e.target.value);
+  if (k === "data") e.target.value = mascaraData(e.target.value);
+  if (["anos","meses","dias"].includes(k)) e.target.value = soDig(e.target.value).slice(0,2);
+  p[k] = k === "nome" ? e.target.value.toUpperCase() : e.target.value;
+  if (k === "motivo"){ tudo(); return; }
+  marcarCampos(p); renderLista(); renderResumo(); renderNav();
+  clearTimeout(eTimer); eTimer = setTimeout(agendarPrevia, 400);
+});
+$("form").addEventListener("focusout", () => { const p = atual(); if (p) marcarCampos(p); });
+$("form").addEventListener("click", e => {
+  const b = e.target.closest("[data-sn]"), p = atual(); if (!b || !p) return;
+  p[b.dataset.sn] = b.dataset.v; tudo();
+});
+$("remover").addEventListener("click", () => {
+  const p = atual(); if (!p) return;
+  const i = pessoas.indexOf(p); pessoas.splice(i, 1);
+  selId = (pessoas[i] || pessoas[i-1] || {}).id || null; tudo();
+});
+["contrato","cidade"].forEach(id => $(id).addEventListener("input", () => { $("dataTxt").textContent = hoje(); clearTimeout(eTimer); eTimer = setTimeout(agendarPrevia, 400); }));
+function tudo(){ renderResumo(); renderLista(); renderForm(); renderNav(); agendarPrevia(); }
+
+/* ---------- Escrita sobre o modelo ---------- */
+let cacheModelo = null;
+async function modelo(){ if (!cacheModelo) cacheModelo = await fetch(MODELO_AMIL).then(r => r.arrayBuffer()); return cacheModelo; }
+const COR = () => PDFLib.rgb(.08,.08,.1);
+function escrever(pg, font, txt, o){
+  if (!txt) return 0;
+  let size = o.size || 10;
+  while (size > 6 && font.widthOfTextAtSize(txt, size) > o.maxW) size -= .25;
+  const w = font.widthOfTextAtSize(txt, size), H = pg.getHeight();
+  const x = o.center != null ? o.center - w/2 : o.x;
+  pg.drawText(txt, { x, y: H - o.base, size, font, color: COR() });
+  return w;
+}
+function apagar(pg, x0, top, x1, bottom){
+  const H = pg.getHeight();
+  pg.drawRectangle({ x:x0, y:H-bottom, width:x1-x0, height:bottom-top, color: PDFLib.rgb(1,1,1) });
+}
+/* "X" dentro da caixa [x0, topo, x1, base] */
+function marcar(pg, b){
+  const H = pg.getHeight(), m = 1.6;
+  const o = { thickness: 1.1, color: COR() };
+  pg.drawLine({ start:{ x:b[0]+m, y:H-b[1]-m }, end:{ x:b[2]-m, y:H-b[3]+m }, ...o });
+  pg.drawLine({ start:{ x:b[0]+m, y:H-b[3]+m }, end:{ x:b[2]-m, y:H-b[1]-m }, ...o });
+}
+/* Coordenadas em pontos, medidas a partir do topo da página (A4 = 595 × 842). */
+async function formularioAmil(d){
+  const doc = await PDFLib.PDFDocument.load(await modelo());
+  const f = await doc.embedFont(PDFLib.StandardFonts.Helvetica);
+  const [p1, p2, p3] = doc.getPages();
+  /* cabeçalho */
+  escrever(p1, f, EMPRESA, { x:31, base:91, maxW:340 });
+  escrever(p1, f, d.nome, { x:31, base:117, maxW:340 });
+  escrever(p1, f, d.carteira, { x:31, base:143, maxW:150 });
+  escrever(p1, f, d.cpf, { x:384, base:143, maxW:170 });
+  escrever(p1, f, ($("contrato").value || "").trim(), { x:432, base:96.5, maxW:122, size:9.5 });
+  marcar(p1, [382.6,87.7,390.6,95.6]);                         /* Médico (Amil só médico) */
+  /* motivo do cancelamento */
+  marcar(p1, CX[MOT_AMIL[d.motivo]].box);
+  if (pedeData(d) && dataValida(d.data)){
+    const [dd, mm, aa] = d.data.split("/");
+    escrever(p1, f, dd, { center:447.5, base:247.5, maxW:28 });
+    escrever(p1, f, mm, { center:481.5, base:247.5, maxW:28 });
+    escrever(p1, f, aa, { center:523, base:247.5, maxW:42 });
+  }
+  /* contribuiu para o plano de saúde */
+  if (d.contrib === "S") marcar(p1, [143.0,322.6,154.5,333.6]);
+  else if (d.contrib === "N") marcar(p1, [414.3,322.6,425.3,333.6]);
+  if (contribComDireito(d)){
+    marcar(p1, [414.6,544.4,425.6,555.4]);                       /* aposentado que continuou trabalhando: Não */
+    marcar(p1, [145.3,584.4,153.4,592.4]);                       /* informado do direito – Saúde: Sim */
+    const t = [[d.anos, 168], [d.meses, 258], [d.dias, 350]];
+    t.forEach(([v, x]) => escrever(p1, f, v, { center:x, base:719.5, maxW:30 }));
+  }
+  /* RN 438 – motivo da exclusão (pág. 2) */
+  marcar(p2, d.motivo === "84" ? [35.2,427.9,43.3,435.9] : [35.2,456.6,43.3,464.6]);
+  /* local e data + carimbo/assinatura da contratante (pág. 3) */
+  apagar(p3, 27, 596, 245, 613);
+  escrever(p3, f, localData() + ".", { x:28.4, base:610, maxW:215, size:9 });
+  const assUrl = await termoPlano;
+  if (!assUrl) throw new Error("assinatura não encontrada em termo-plano.html");
+  const ass = await doc.embedPng(assUrl);
+  const aW = 132, aH = aW * ass.height / ass.width;
+  p3.drawImage(ass, { x: 150 - aW/2, y: p3.getHeight() - 653.5, width: aW, height: aH });
+  doc.setTitle("Formulario Amil RN 488 - " + d.nome);
+  return doc;
+}
+async function pdfPessoa(p){ return (await formularioAmil(p)).save(); }
+
+/* ---------- Prévia ---------- */
+function chipsDocs(p, pags){
+  $("docsPuxados").innerHTML = `<span class="eyebrow" style="margin-right:4px">Documento</span><span class="doc" style="cursor:default"><i class="am">AM</i><span><b>Amil</b> <small>· Formulário RN 488 (exclusão)${pags ? ` · ${pags} pág.` : ""}${contribComDireito(p) ? " · com bloco de manutenção" : ""}</small></span></span>`;
+}
+let fila = 0, pTimer = null;
+function agendarPrevia(){ clearTimeout(pTimer); pTimer = setTimeout(previa, 200); }
+async function previa(){
+  const id = ++fila, box = $("paginas"), aviso = $("aviso"), p = atual();
+  $("dataTxt").textContent = hoje();
+  if (!p){ box.innerHTML = ""; aviso.innerHTML = pessoas.length ? `<div class="card sem"><b>Escolha um colaborador</b>Clique num nome da lista para ver e conferir o formulário.</div>` : ""; return; }
+  chipsDocs(p);
+  if (!p.motivo){ box.innerHTML = ""; aviso.innerHTML = `<div class="card sem"><b>Escolha o motivo</b>O motivo da rescisão define a caixa marcada em "Motivo do cancelamento".</div>`; return; }
+  aviso.innerHTML = p.contrib ? "" : `<div class="card sem" style="padding:14px"><b style="font-size:15px">Marque se contribuiu para o plano</b>A prévia abaixo ainda sai sem a resposta.</div>`;
+  try{
+    const bytes = await (await formularioAmil({ ...p, contrib: p.contrib || "?" })).save();
+    const frag = document.createDocumentFragment();
+    const pdf = await pdfjsLib.getDocument({ data: bytes }).promise;
+    for (let i = 1; i <= pdf.numPages; i++){
+      const pg = await pdf.getPage(i), vp = pg.getViewport({ scale: 1.6 });
+      const c = document.createElement("canvas"); c.width = vp.width; c.height = vp.height;
+      c.setAttribute("aria-label", `Formulário Amil, página ${i} de ${pdf.numPages}`);
+      await pg.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise;
+      if (id !== fila) return;
+      frag.appendChild(c);
+    }
+    if (id !== fila) return;
+    box.replaceChildren(frag); chipsDocs(p, pdf.numPages);
+  }catch(e){ console.error(e); box.innerHTML = ""; aviso.innerHTML = `<div class="card sem nao"><b>Não foi possível montar a prévia</b>Verifique a conexão com a internet e recarregue a página.</div>`; }
+}
+
+/* ---------- Downloads ---------- */
+function baixarBlob(blob, nome){
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a"); a.href = url; a.download = nome; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+const nomeArq = p => `Formulario Amil RN 488 - ${chave(p.nome)}.pdf`;
+$("baixarUm").addEventListener("click", async () => {
+  const p = atual(); if (!p || !pronto(p)) return;
+  baixarBlob(new Blob([await pdfPessoa(p)], { type:"application/pdf" }), nomeArq(p));
+});
+$("baixarZip").addEventListener("click", async () => {
+  $("err").textContent = "";
+  const lista = pessoas.filter(pronto); if (!lista.length) return;
+  const pend = pessoas.filter(p => !pronto(p));
+  if (pend.length && !confirm(`${pend.length} colaborador(es) com pendência fica(m) de fora:\n\n${pend.map(p => "• " + (p.nome || "(sem nome)") + " – " + situacao(p)[1]).join("\n")}\n\nBaixar os ${lista.length} prontos mesmo assim?`)) return;
+  if (typeof JSZip === "undefined"){ $("err").textContent = "Não foi possível montar o ZIP agora. Verifique a conexão e recarregue."; return; }
+  const b = $("baixarZip"), t = $("zipTxt"), txt = t.textContent; b.disabled = true;
+  try{
+    const zip = new JSZip();
+    for (let i = 0; i < lista.length; i++){ t.textContent = `Gerando ${i+1} de ${lista.length}…`; zip.file(nomeArq(lista[i]), await pdfPessoa(lista[i])); }
+    const d = new Date(), dt = `${String(d.getDate()).padStart(2,"0")}-${String(d.getMonth()+1).padStart(2,"0")}-${d.getFullYear()}`;
+    baixarBlob(await zip.generateAsync({ type:"blob" }), `Formularios Amil RN 488 - ${dt}.zip`);
+  } finally { b.disabled = false; t.textContent = txt; }
+});
+
+$("dataTxt").textContent = hoje();
+tudo();
+})();
+</script>
+</body>
+</html>
