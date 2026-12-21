@@ -239,7 +239,11 @@ html.embed .ws{min-height:100vh}
 .doc{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:9px;padding:6px 12px 6px 8px;border-radius:10px;border:1px solid var(--line);background:var(--panel);font-size:13px}
 .doc:hover{border-color:var(--accent)}
 .doc i{display:grid;place-items:center;width:26px;height:26px;border-radius:7px;font-style:normal;font-size:11px;font-weight:800;color:#fff}
-.doc i.pc{background:#d62d3a}.doc i.du{background:#9b1c22}
+.doc i.pc{background:#d62d3a}.doc i.du{background:#9b1c22}.doc i.am{background:#4b2ef2}
+.seg button[aria-pressed="true"].a{background:#4b2ef2;color:#fff}
+.amilbox{grid-column:span 12;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px 16px;padding:14px;border:1px solid color-mix(in srgb,#4b2ef2 35%,var(--line));border-radius:12px;background:color-mix(in srgb,#4b2ef2 5%,transparent)}
+.amilbox[hidden]{display:none}.amilbox .eyebrow{grid-column:span 12;color:#4b2ef2}
+.tempo{display:flex;gap:8px}.tempo label{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);font-weight:600}.tempo input{width:44px!important;padding:9px 6px!important}
 .doc b{font-weight:650}.doc small{color:var(--muted);font-size:12px}
 .doc.off{cursor:default;opacity:.6;border-style:dashed}
 .doc.off:hover{border-color:var(--line)}
@@ -318,7 +322,7 @@ html.embed .ws{min-height:100vh}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h8"/></svg>
         Planilha de cadastro</button>
       <input type="file" id="cadFile" accept=".xlsx,.xls,.xlsm,.csv" hidden>
-      <div class="msg" id="cadMsg">NOME, CPF, E-MAIL e, se tiver, convênio médico/odonto.</div>
+      <div class="msg" id="cadMsg">NOME, CPF, E-MAIL e, se tiver, médico (Paraná Clínicas ou Amil) e odonto.</div>
     </div>
   </section>
 
@@ -359,7 +363,7 @@ html.embed .ws{min-height:100vh}
           <button class="filtro" data-f="nao" aria-pressed="false">Não geram</button>
         </div>
         <div class="todos" id="massa" hidden>Para todos com direito:
-          <span class="grp"><b>Médico</b><span class="seg mini"><button type="button" class="s" data-todos="med" data-v="S">Sim</button><button type="button" class="n" data-todos="med" data-v="N">Não</button></span></span>
+          <span class="grp"><b>Médico</b><span class="seg mini"><button type="button" class="s" data-todos="med" data-v="PC">Paraná</button><button type="button" class="a" data-todos="med" data-v="AM">Amil</button><button type="button" class="n" data-todos="med" data-v="N">Não</button></span></span>
           <span class="grp"><b>Odonto</b><span class="seg mini"><button type="button" class="s" data-todos="odo" data-v="S">Sim</button><button type="button" class="n" data-todos="odo" data-v="N">Não</button></span></span>
         </div>
       </div>
@@ -385,10 +389,17 @@ html.embed .ws{min-height:100vh}
       <div class="card form" id="form" hidden>
         <label class="f c7"><span>Nome do beneficiário titular</span><input data-k="nome" autocomplete="off"></label>
         <label class="f c5"><span>Motivo da rescisão</span><select data-k="motivo"></select></label>
-        <label class="f c4"><span>CPF</span><input data-k="cpf" inputmode="numeric" maxlength="14" placeholder="000.000.000-00" autocomplete="off"><small class="err" id="cpfErr"></small></label>
-        <label class="f c4"><span>E-mail</span><input data-k="email" type="email" placeholder="nome@exemplo.com" autocomplete="off"><small class="err" id="emErr"></small></label>
-        <div class="f c2"><span>Convênio Médico</span><div class="seg" id="segMed" role="group" aria-label="Convênio Médico"><button type="button" class="s" data-sn="med" data-v="S">Sim</button><button type="button" class="n" data-sn="med" data-v="N">Não</button></div><small class="op">Paraná Clínicas</small></div>
+        <label class="f c3"><span>CPF</span><input data-k="cpf" inputmode="numeric" maxlength="14" placeholder="000.000.000-00" autocomplete="off"><small class="err" id="cpfErr"></small></label>
+        <label class="f c3"><span>E-mail</span><input data-k="email" type="email" placeholder="nome@exemplo.com" autocomplete="off"><small class="err" id="emErr"></small></label>
+        <div class="f c4"><span>Convênio Médico</span><div class="seg" id="segMed" role="group" aria-label="Convênio Médico"><button type="button" class="s" data-sn="med" data-v="PC">Paraná Clínicas</button><button type="button" class="a" data-sn="med" data-v="AM">Amil</button><button type="button" class="n" data-sn="med" data-v="N">Não</button></div><small class="op">Operadora do plano médico</small></div>
         <div class="f c2"><span>Convênio Odonto</span><div class="seg" id="segOdo" role="group" aria-label="Convênio Odontológico"><button type="button" class="s" data-sn="odo" data-v="S">Sim</button><button type="button" class="n" data-sn="odo" data-v="N">Não</button></div><small class="op">Dental Uni</small></div>
+        <div class="amilbox" id="amilBox" hidden>
+          <span class="eyebrow">Amil · formulário de exclusão (RN 488)</span>
+          <label class="f c3"><span>Data da demissão</span><input data-k="data" inputmode="numeric" maxlength="10" placeholder="dd/mm/aaaa" autocomplete="off"><small class="err" id="dtErr"></small></label>
+          <label class="f c3"><span>Nº do beneficiário (opcional)</span><input data-k="carteira" autocomplete="off" placeholder="carteirinha Amil"></label>
+          <div class="f c3"><span>Contribuiu para o plano?</span><div class="seg" id="segContrib" role="group" aria-label="Contribuiu para o plano Amil"><button type="button" class="s" data-sn="contrib" data-v="S">Sim</button><button type="button" class="n" data-sn="contrib" data-v="N">Não</button></div><small class="op">Desconto em folha. Coparticipação não conta.</small></div>
+          <div class="f c3" id="tempoBox"><span>Tempo de contribuição (opcional)</span><div class="tempo"><label><input data-k="anos" inputmode="numeric" maxlength="2" autocomplete="off"> a</label><label><input data-k="meses" inputmode="numeric" maxlength="2" autocomplete="off"> m</label><label><input data-k="dias" inputmode="numeric" maxlength="2" autocomplete="off"> d</label></div></div>
+        </div>
         <div class="fixos">
           <details>
             <summary>O que fica em branco no PDF</summary>
@@ -396,7 +407,8 @@ html.embed .ws{min-height:100vh}
               <li>Opto / Não opto e dependentes – preenchidos pelo colaborador</li>
               <li>Paraná Clínicas: telefones, motivo do desligamento e contribuição (sim/não, anos e meses)</li>
               <li>Dental Uni: nº de registro no plano</li>
-              <li>Assinaturas</li>
+              <li>Amil: dental, opção de manter o plano, endereço, portabilidade, mensalidade e dependentes</li>
+              <li>Assinaturas do colaborador</li>
             </ul>
           </details>
           <button class="b ghost" id="remover" type="button" style="margin-left:auto">Remover da lista</button>
@@ -433,6 +445,7 @@ const MOT_CURTO = { "80":"Justa causa", "81":"Sem justa causa", "83":"Pedido de 
 const COM_DIREITO = ["81","95"];
 const DOCS = {
   saude:  { sigla:"PC", cls:"pc", op:"Paraná Clínicas", nome:"Declaração de continuidade", conv:"Convênio Médico" },
+  amil:   { sigla:"AM", cls:"am", op:"Amil", nome:"Formulário de exclusão (RN 488)", conv:"Convênio Médico" },
   odonto: { sigla:"DU", cls:"du", op:"Dental Uni", nome:"Termo de ciência – inativo", conv:"Convênio Odonto" }
 };
 pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
@@ -473,11 +486,20 @@ function situacao(p){
   if (!p.nome) f.push("nome");
   if (!p.cpf) f.push("CPF"); else if (!cpfValido(p.cpf)) f.push("CPF inválido");
   if (!p.email) f.push("e-mail"); else if (!emailValido(p.email)) f.push("e-mail inválido");
+  if (p.med === "AM"){
+    if (p.motivo === "81"){ if (!p.data) f.push("data da demissão"); else if (!dataValida(p.data)) f.push("data inválida"); }
+    if (!p.contrib) f.push("contribuiu (Amil)");
+  }
   return f.length ? ["pend","Falta " + f.join(", ")] : ["ok","Pronto"];
 }
 const pronto = p => situacao(p)[0] === "ok";
-const docs = p => ({ saude: !!p && p.med === "S", odonto: !!p && p.odo === "S" });
-const novaPessoa = (o = {}) => ({ id: ++uid, nome:"", motivo:"", cpf:"", email:"", med:"", odo:"", ...o });
+const docs = p => ({ saude: !!p && p.med === "PC", amil: !!p && p.med === "AM", odonto: !!p && p.odo === "S" });
+const novaPessoa = (o = {}) => ({ id: ++uid, nome:"", motivo:"", cpf:"", email:"", med:"", odo:"", data:"", carteira:"", contrib:"", anos:"", meses:"", dias:"", ...o });
+function mascaraData(s){ const d = soDig(s).slice(0,8); return d.replace(/^(\d{2})(\d)/,"$1/$2").replace(/^(\d{2})\/(\d{2})(\d)/,"$1/$2/$3"); }
+function dataValida(s){ const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(s||""); if (!m) return false;
+  const d = new Date(+m[3], +m[2]-1, +m[1]); return d.getDate() === +m[1] && d.getMonth() === +m[2]-1 && +m[3] > 1990; }
+function normData(s){ const m = /^(\d{1,2})\/(\d{1,2})\/(\d{2,4})$/.exec(s); if (!m) return "";
+  return `${m[1].padStart(2,"0")}/${m[2].padStart(2,"0")}/${m[3].length === 2 ? "20" + m[3] : m[3]}`; }
 
 /* ---------- Colar do Excel ---------- */
 function lerLinha(linha){
@@ -486,6 +508,7 @@ function lerLinha(linha){
   if (em){ r.email = em[0].toLowerCase(); t = t.replace(em[0]," "); }
   const cp = t.match(/(?<![\d\/])\d{3}\.?\d{3}\.?\d{3}-?\d{2}(?![\d\/])/);
   if (cp){ r.cpf = mascaraCpf(cp[0]); t = t.replace(cp[0]," "); }
+  const dt = t.match(/\b\d{1,2}\/\d{1,2}\/\d{2,4}\b/); if (dt) r.data = normData(dt[0]);
   t = t.replace(/\b\d{1,2}\/\d{1,2}\/\d{2,4}\b/g," ");
   const mt = t.match(/(?<!\d)(80|81|83|84|87|88|89|95)(?!\d)\s*(-\s*[A-Za-zÀ-ÿ.]+(?: +[A-Za-zÀ-ÿ.]+)*)?/);
   if (mt){ r.motivo = mt[1]; t = t.replace(mt[0]," "); }
@@ -521,9 +544,9 @@ function importarTexto(txt){
     if (sd) semDireito.splice(semDireito.indexOf(sd), 1); /* veio de novo com 81/95: passa a ter direito */
     const p = acharPessoa(r.nome);
     if (p){ let mudou = false;
-      ["motivo","cpf","email"].forEach(k => { if (r[k] && p[k] !== r[k]){ p[k] = r[k]; mudou = true; } });
+      ["motivo","cpf","email","data"].forEach(k => { if (r[k] && p[k] !== r[k]){ p[k] = r[k]; mudou = true; } });
       if (mudou) completados++;
-    } else { pessoas.push(novaPessoa({ nome: r.nome, motivo: r.motivo || "", cpf: r.cpf || "", email: r.email || "" })); novos++; }
+    } else { pessoas.push(novaPessoa({ nome: r.nome, motivo: r.motivo || "", cpf: r.cpf || "", email: r.email || "", data: r.data || "" })); novos++; }
   });
   return { novos, completados, ignoradas, sinalizados };
 }
@@ -566,7 +589,8 @@ $("cadFile").addEventListener("change", async e => {
           if (iC >= 0 && !cpfValido(p.cpf) && cpfValido(String(lin[iC]))){ p.cpf = mascaraCpf(String(lin[iC]).padStart(11,"0")); m = true; }
           const em = iE >= 0 ? String(lin[iE]).trim().toLowerCase() : "";
           if (em && !emailValido(p.email) && emailValido(em)){ p.email = em; m = true; }
-          if (iM >= 0 && !p.med && sn(lin[iM])){ p.med = sn(lin[iM]); m = true; }
+          const vm = iM >= 0 ? chave(String(lin[iM])) : "", md = /AMIL/.test(vm) ? "AM" : /PARANA|CLINICA/.test(vm) ? "PC" : sn(lin[iM]) === "N" ? "N" : "";
+          if (!p.med && md){ p.med = md; m = true; }
           if (iO >= 0 && !p.odo && sn(lin[iO])){ p.odo = sn(lin[iO]); m = true; }
           if (m) cruz++;
         }
@@ -590,7 +614,7 @@ function renderLista(){
   if (!vis.length){ box.innerHTML = `<div class="vazio">Ninguém neste filtro.</div>`; return; }
   box.innerHTML = vis.map(p => {
     const [cls, txt] = situacao(p), dir = temDireito(p);
-    const tags = dir ? `<span class="tag ${p.med==="S"?"on":""}" title="Convênio Médico">MÉD ${p.med==="S"?"✓":p.med==="N"?"✗":"?"}</span><span class="tag ${p.odo==="S"?"on":""}" title="Convênio Odonto">ODO ${p.odo==="S"?"✓":p.odo==="N"?"✗":"?"}</span>` : "";
+    const tags = dir ? `<span class="tag ${p.med==="PC"||p.med==="AM"?"on":""}" title="Convênio Médico">${p.med==="PC"?"PARANÁ ✓":p.med==="AM"?"AMIL ✓":p.med==="N"?"MÉD ✗":"MÉD ?"}</span><span class="tag ${p.odo==="S"?"on":""}" title="Convênio Odonto">ODO ${p.odo==="S"?"✓":p.odo==="N"?"✗":"?"}</span>` : "";
     return `<button class="item ${p.id===selId?"sel":""} ${cls==="nao"?"off":""}" role="option" aria-selected="${p.id===selId}" data-id="${p.id}">
       <span class="dot ${cls}"></span>
       <span style="min-width:0"><span class="nm">${esc(p.nome || "(sem nome)")}</span><span class="sb">${p.motivo ? esc(p.motivo + " · " + MOT_CURTO[p.motivo]) : "sem motivo"} ${tags}</span></span>
@@ -631,6 +655,13 @@ function renderForm(){
   f.querySelectorAll("[data-k]").forEach(el => { if (document.activeElement !== el) el.value = p[el.dataset.k] || ""; });
   const off = p.motivo && !temDireito(p);
   f.querySelectorAll('[data-k="cpf"],[data-k="email"]').forEach(el => el.disabled = !!off);
+  const am = p.med === "AM" && !off; $("amilBox").hidden = !am;
+  if (am){ const sc = $("segContrib"); sc.classList.toggle("falta", !p.contrib);
+    sc.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", p.contrib === b.dataset.v));
+    $("tempoBox").style.visibility = p.contrib === "S" && p.motivo === "81" ? "" : "hidden";
+    const di = f.querySelector('[data-k="data"]'); di.disabled = p.motivo !== "81";
+    const dBad = p.motivo === "81" && p.data.length === 10 && !dataValida(p.data);
+    di.classList.toggle("bad", dBad); $("dtErr").textContent = dBad ? "Data inválida" : p.motivo === "95" ? "Não vai no formulário (comum acordo)" : ""; }
   [["med","segMed"],["odo","segOdo"]].forEach(([k,id]) => {
     const s = $(id); s.classList.toggle("falta", !off && !p[k]);
     s.querySelectorAll("button").forEach(b => { b.setAttribute("aria-pressed", p[k] === b.dataset.v); b.disabled = !!off; });
@@ -674,6 +705,9 @@ let eTimer = null;
 $("form").addEventListener("input", e => {
   const k = e.target.dataset.k, p = atual(); if (!k || !p) return;
   if (k === "cpf") e.target.value = mascaraCpf(e.target.value);
+  if (k === "data") e.target.value = mascaraData(e.target.value);
+  if (["anos","meses","dias"].includes(k)) e.target.value = soDig(e.target.value).slice(0,2);
+  if (k === "data"){ p.data = e.target.value; renderForm(); }
   p[k] = k === "email" ? e.target.value.trim().toLowerCase() : k === "nome" ? e.target.value.toUpperCase() : e.target.value;
   if (k === "motivo"){ tudo(); return; }
   marcarCampos(p); renderLista(); renderResumo(); renderNav();
@@ -741,9 +775,39 @@ async function termoOdonto(d){
   escrever(p2, f, d.email, { center:416.8, base:691, maxW:205, size:10.5 });
   return doc;
 }
+/* Amil: modelo salvo no repositório; caixas e campos medidos em pontos a partir do topo */
+const MODELO_AMIL = "Formulario%20de%20Movimentacao%20Cadastral_RN%20488_Amil_Atualizado.pdf";
+function marcar(pg, b){ const H = pg.getHeight(), m = 1.6, o = { thickness:1.1, color:PDFLib.rgb(.08,.08,.1) };
+  pg.drawLine({ start:{ x:b[0]+m, y:H-b[1]-m }, end:{ x:b[2]-m, y:H-b[3]+m }, ...o });
+  pg.drawLine({ start:{ x:b[0]+m, y:H-b[3]+m }, end:{ x:b[2]-m, y:H-b[1]-m }, ...o }); }
+async function termoAmil(d){
+  const doc = await PDFLib.PDFDocument.load(await modelo(MODELO_AMIL));
+  const f = await doc.embedFont(PDFLib.StandardFonts.Helvetica);
+  const [p1, p2, p3] = doc.getPages();
+  escrever(p1, f, EMPRESA, { x:31, base:91, maxW:340 });
+  escrever(p1, f, d.nome, { x:31, base:117, maxW:340 });
+  escrever(p1, f, d.carteira, { x:31, base:143, maxW:150 });
+  escrever(p1, f, d.cpf, { x:384, base:143, maxW:170 });
+  marcar(p1, [382.6,87.7,390.6,95.6]);                                   /* Médico */
+  if (d.motivo === "81"){ marcar(p1, [228.4,174.3,236.4,182.3]);         /* sem justa causa + data */
+    if (dataValida(d.data)){ const [dd, mm, aa] = d.data.split("/");
+      escrever(p1, f, dd, { center:447.5, base:247.5, maxW:28 }); escrever(p1, f, mm, { center:481.5, base:247.5, maxW:28 }); escrever(p1, f, aa, { center:523, base:247.5, maxW:42 }); } }
+  else marcar(p1, [36.7,217.8,44.7,225.8]);                              /* 95: acordo art. 484-A */
+  if (d.contrib === "S") marcar(p1, [143.0,322.6,154.5,333.6]); else if (d.contrib === "N") marcar(p1, [414.3,322.6,425.3,333.6]);
+  if (d.contrib === "S" && d.motivo === "81"){
+    marcar(p1, [414.6,544.4,425.6,555.4]); marcar(p1, [145.3,584.4,153.4,592.4]);
+    [[d.anos,168],[d.meses,258],[d.dias,350]].forEach(([v,x]) => escrever(p1, f, v, { center:x, base:719.5, maxW:30 })); }
+  marcar(p2, [35.2,456.6,43.3,464.6]);                                   /* RN 438: titular */
+  apagar(p3, 27, 596, 245, 613);
+  escrever(p3, f, localData() + ".", { x:28.4, base:610, maxW:215, size:9 });
+  const ass = await doc.embedPng(ASSINATURA_CONTRATANTE);
+  const aW = 132, aH = aW * ass.height / ass.width;
+  p3.drawImage(ass, { x: 150 - aW/2, y: p3.getHeight() - 653.5, width: aW, height: aH });
+  return doc;
+}
 async function pdfPessoa(p){
   const o = docs(p), out = await PDFLib.PDFDocument.create();
-  for (const src of [o.saude && await termoSaude(p), o.odonto && await termoOdonto(p)].filter(Boolean))
+  for (const src of [o.saude && await termoSaude(p), o.amil && await termoAmil(p), o.odonto && await termoOdonto(p)].filter(Boolean))
     (await out.copyPages(src, src.getPageIndices())).forEach(pg => out.addPage(pg));
   out.setTitle("Termos de continuidade do plano - " + p.nome);
   return out.save();
@@ -756,7 +820,7 @@ function chipsDocs(p, paginas){
   if (!p.med || !p.odo){ box.innerHTML = `<span class="nada">Marque <b>Convênio Médico</b> e <b>Convênio Odonto</b> para puxar os documentos.</span>`; return; }
   box.innerHTML = `<span class="eyebrow" style="margin-right:4px">Documentos</span>` + Object.entries(DOCS).map(([k, d]) => o[k]
     ? `<button class="doc" type="button" data-ir="${k}" title="Ir para o documento"><i class="${d.cls}">${d.sigla}</i><span><b>${d.op}</b> <small>· ${d.nome}${paginas && paginas[k] ? ` · ${paginas[k]} pág.` : ""}</small></span></button>`
-    : `<span class="doc off" title="${d.conv} = Não"><i class="${d.cls}" style="opacity:.5">${d.sigla}</i><span><b>${d.op}</b> <small>· não gera (${d.conv} = Não)</small></span></span>`).join("");
+    : `<span class="doc off" title="${d.conv} = Não"><i class="${d.cls}" style="opacity:.5">${d.sigla}</i><span><b>${d.op}</b> <small>· não gera</small></span></span>`).join("");
 }
 $("docsPuxados").addEventListener("click", e => { const b = e.target.closest("[data-ir]"); if (b){ const h = $("ancora-" + b.dataset.ir); if (h) h.scrollIntoView({ behavior:"smooth", block:"start" }); } });
 
@@ -772,11 +836,12 @@ async function previa(){
     box.innerHTML = ""; aviso.innerHTML = `<div class="card sem nao"><b>Sem direito à continuidade no plano</b>A rescisão ${esc(MOTIVOS[p.motivo])} não dá direito a manter o plano de saúde nem o odontológico. Só têm direito as rescisões 81 e 95.</div>`; return;
   }
   if (!p.med || !p.odo){ box.innerHTML = ""; aviso.innerHTML = `<div class="card sem"><b>Marque os convênios</b>Diga se ${esc(p.nome || "o colaborador")} tem Convênio Médico e Convênio Odonto (Sim ou Não) para puxar os termos.</div>`; return; }
-  if (!o.saude && !o.odonto){ box.innerHTML = ""; aviso.innerHTML = `<div class="card sem nao"><b>Sem convênio</b>Nenhum convênio marcado como Sim, então não há termo a gerar.</div>`; return; }
+  if (!o.saude && !o.amil && !o.odonto){ box.innerHTML = ""; aviso.innerHTML = `<div class="card sem nao"><b>Sem convênio</b>Nenhum convênio marcado como Sim, então não há termo a gerar.</div>`; return; }
   aviso.innerHTML = "";
   try{
     const blocos = [];
     if (o.saude) blocos.push(["saude", await (await termoSaude(p)).save()]);
+    if (o.amil) blocos.push(["amil", await (await termoAmil(p)).save()]);
     if (o.odonto) blocos.push(["odonto", await (await termoOdonto(p)).save()]);
     const frag = document.createDocumentFragment(), pags = {};
     for (const [k, bytes] of blocos){
