@@ -416,12 +416,16 @@ body{font-family:"Segoe UI",Roboto,system-ui,-apple-system,"Helvetica Neue",Aria
       <span class="n">3</span>
       <span><b><span class="longo">Termos do plano</span><span class="curto">Plano</span></b><small>continuidade no plano de saúde e odontológico</small></span>
     </button>
-    <button class="apptab" id="tbKit" role="tab" aria-controls="tabKit" aria-selected="false" tabindex="-1" style="--cor:#2FA8B5">
+    <button class="apptab" id="tbAmil" role="tab" aria-controls="tabAmil" aria-selected="false" tabindex="-1" style="--cor:#4B2EF2">
       <span class="n">4</span>
+      <span><b><span class="longo">Formulário Amil</span><span class="curto">Amil</span></b><small>exclusão do plano médico (RN 488)</small></span>
+    </button>
+    <button class="apptab" id="tbKit" role="tab" aria-controls="tabKit" aria-selected="false" tabindex="-1" style="--cor:#2FA8B5">
+      <span class="n">5</span>
       <span><b><span class="longo">Kit de homologação</span><span class="curto">Kit</span></b><small>TRCT e documentos conferidos, um PDF por pessoa</small></span>
     </button>
     <button class="apptab" id="tbWz" role="tab" aria-controls="tabWz" aria-selected="false" tabindex="-1" style="--cor:#D9375D">
-      <span class="n">5</span>
+      <span class="n">6</span>
       <span><b><span class="longo">Aviso por WhatsApp</span><span class="curto">WhatsApp</span> <span class="badge" id="wzBadge"></span></b><small>avisa que os documentos foram para o e-mail</small></span>
     </button>
   </div>
@@ -436,6 +440,9 @@ body{font-family:"Segoe UI",Roboto,system-ui,-apple-system,"Helvetica Neue",Aria
   <iframe class="carta-frame" id="planoFrame" src="termo-plano.html?embed=1&v=8" title="Termos de continuidade do plano" loading="lazy"></iframe>
 </div>
 
+<div id="tabAmil" role="tabpanel" aria-labelledby="tbAmil" hidden>
+  <iframe class="carta-frame" id="amilFrame" src="termo-amil.html?embed=1&v=1" title="Formulário Amil – exclusão (RN 488)" loading="lazy"></iframe>
+</div>
 <div class="wrap" id="tabKit" role="tabpanel" aria-labelledby="tbKit" hidden>
   <header class="top">
     <h1>Kit demissional para homologação</h1>
@@ -2240,9 +2247,9 @@ $("wzCsv").addEventListener("click", () => {
 render();
 
 /* ---- troca de abas ---- */
-const TABS = { carta:["tbCarta","tabCarta"], tele:["tbTele","tabTele"], plano:["tbPlano","tabPlano"], kit:["tbKit","tabKit"], wz:["tbWz","tabWz"] };
-const TAB_NOMES = { carta:"Carta de desligamento", tele:"Telegrama de abandono", kit:"Kit de homologação", wz:"Aviso por WhatsApp", plano:"Termos de continuidade do plano" };
-const TAB_HASH = { carta:"carta", tele:"telegrama", kit:"kit", wz:"whatsapp", plano:"plano" };
+const TABS = { carta:["tbCarta","tabCarta"], tele:["tbTele","tabTele"], plano:["tbPlano","tabPlano"], amil:["tbAmil","tabAmil"], kit:["tbKit","tabKit"], wz:["tbWz","tabWz"] };
+const TAB_NOMES = { carta:"Carta de desligamento", tele:"Telegrama de abandono", kit:"Kit de homologação", wz:"Aviso por WhatsApp", plano:"Termos de continuidade do plano", amil:"Formulário Amil (RN 488)" };
+const TAB_HASH = { carta:"carta", tele:"telegrama", kit:"kit", wz:"whatsapp", plano:"plano", amil:"amil" };
 function showTab(t, foco) {
   if (!TABS[t]) t = "carta";
   Object.entries(TABS).forEach(([k, [b, p]]) => {
